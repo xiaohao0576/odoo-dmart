@@ -1,0 +1,172 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * google_recaptcha
+#
+# Odoo Translation Bot <c3p@odoo.com>, 2025.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-28 17:42+0000\n"
+"PO-Revision-Date: 2026-12-22 21:21+0000\n"
+"Last-Translator: Zvonimir Galić <zvonimir.galic@viavista.ba>\n"
+"Language-Team: Bosnian <https://translate.odoo.com/projects/odoo-20/"
+"google_recaptcha/bs/>\n"
+"Language: bs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: google_recaptcha
+#: model:ir.module.module,description:base.module_google_recaptcha
+msgid ""
+"\n"
+"This module implements reCaptchaV3 so that you can prevent bot spam on your "
+"public modules.\n"
+msgstr ""
+"\n"
+"Ovaj modul implementira reCaptchaV3 tako da možete spriječiti neželjenu "
+"poštu robota na vašim javnim modulima.\n"
+
+#. module: google_recaptcha
+#: model_terms:ir.ui.view,arch_db:google_recaptcha.res_config_settings_view_form
+msgid "<i class=\"oi\" data-icon=\"east\"/> Generate reCAPTCHA v3 keys"
+msgstr "<i class=\"oi\" data-icon=\"east\"/> Generiši reCAPTCHA v3 ključeve"
+
+#. module: google_recaptcha
+#: model:ir.model.fields,help:google_recaptcha.field_res_config_settings__recaptcha_min_score
+msgid ""
+"By default, should be one of 0.1, 0.3, 0.7, 0.9.\n"
+"1.0 is very likely a good interaction, 0.0 is very likely a bot"
+msgstr ""
+"Podrazumijevano bi trebalo biti 0.1, 0.3, 0.7 ili 0.9.\n"
+"1.0 je gotovo sigurno stvarna interakcija, 0.0 je gotovo sigurno bot"
+
+#. module: google_recaptcha
+#: model:ir.model,name:google_recaptcha.model_res_config_settings
+msgid "Config Settings"
+msgstr "Postavke"
+
+#. module: google_recaptcha
+#: model:ir.model.fields,field_description:google_recaptcha.field_ir_http__display_name
+#: model:ir.model.fields,field_description:google_recaptcha.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Prikazani naziv"
+
+#. module: google_recaptcha
+#: model:ir.model.fields,field_description:google_recaptcha.field_res_config_settings__enable_recaptcha
+msgid "Enable reCAPTCHA"
+msgstr "Omogući reCAPTCHA"
+
+#. module: google_recaptcha
+#: model:ir.module.module,shortdesc:base.module_google_recaptcha
+msgid "Google reCAPTCHA integration"
+msgstr "Google reCAPTCHA integracija"
+
+#. module: google_recaptcha
+#: model:ir.model,name:google_recaptcha.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP usmjeravanje"
+
+#. module: google_recaptcha
+#: model:ir.model.fields,field_description:google_recaptcha.field_ir_http__id
+#: model:ir.model.fields,field_description:google_recaptcha.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: google_recaptcha
+#: model:ir.model.fields,field_description:google_recaptcha.field_res_config_settings__recaptcha_min_score
+msgid "Minimum score"
+msgstr "Minimalni rezultat"
+
+#. module: google_recaptcha
+#. odoo-javascript
+#: code:addons/google_recaptcha/static/src/xml/recaptcha.xml:0
+msgid "Privacy Policy"
+msgstr "Politika privatnosti"
+
+#. module: google_recaptcha
+#: model_terms:ir.ui.view,arch_db:google_recaptcha.res_config_settings_view_form
+msgid ""
+"Protect your forms from spam and abuse. If no keys are provided, no checks "
+"will be done."
+msgstr ""
+"Zaštitite obrasce od spama i zloupotrebe. Ako ključevi nisu uneseni, "
+"provjera se ne vrši."
+
+#. module: google_recaptcha
+#. odoo-javascript
+#: code:addons/google_recaptcha/static/src/xml/recaptcha.xml:0
+msgid "Protected by reCAPTCHA,"
+msgstr "Zaštićeno pomoću reCAPTCHA,"
+
+#. module: google_recaptcha
+#: model:ir.model.fields,field_description:google_recaptcha.field_res_config_settings__recaptcha_private_key
+msgid "Secret Key"
+msgstr "Tajni ključ"
+
+#. module: google_recaptcha
+#: model:ir.model.fields,field_description:google_recaptcha.field_res_config_settings__recaptcha_public_key
+msgid "Site Key"
+msgstr "Ključ stranice"
+
+#. module: google_recaptcha
+#. odoo-python
+#: code:addons/google_recaptcha/models/ir_http.py:0
+msgid "Suspicious activity detected by google reCAPTCHA."
+msgstr "Google reCAPTCHA je otkrio sumnjivu aktivnost."
+
+#. module: google_recaptcha
+#. odoo-javascript
+#: code:addons/google_recaptcha/static/src/xml/recaptcha.xml:0
+msgid "Terms of Service"
+msgstr "Uslovi korištenja"
+
+#. module: google_recaptcha
+#. odoo-python
+#: code:addons/google_recaptcha/models/ir_http.py:0
+msgid "The reCaptcha private key is invalid."
+msgstr "Privatni reCAPTCHA ključ je nevažeći."
+
+#. module: google_recaptcha
+#. odoo-python
+#: code:addons/google_recaptcha/models/ir_http.py:0
+msgid "The reCaptcha token is invalid."
+msgstr "reCAPTCHA token je nevažeći."
+
+#. module: google_recaptcha
+#. odoo-javascript
+#: code:addons/google_recaptcha/static/src/js/recaptcha.js:0
+msgid "The recaptcha site key is invalid."
+msgstr "reCAPTCHA ključ stranice je nevažeći."
+
+#. module: google_recaptcha
+#. odoo-python
+#: code:addons/google_recaptcha/models/ir_http.py:0
+msgid "The request is invalid or malformed."
+msgstr "Zahtjev je nevažeći ili neispravno formiran."
+
+#. module: google_recaptcha
+#. odoo-python
+#: code:addons/google_recaptcha/models/ir_http.py:0
+msgid "Your request has timed out, please retry."
+msgstr "Vrijeme za zahtjev je isteklo, pokušajte ponovo."
+
+#. module: google_recaptcha
+#. odoo-javascript
+#: code:addons/google_recaptcha/static/src/xml/recaptcha.xml:0
+msgid "apply."
+msgstr "vrijede."
+
+#. module: google_recaptcha
+#. odoo-javascript
+#: code:addons/google_recaptcha/static/src/js/recaptcha.js:0
+msgid ""
+"reCAPTCHA disabled or no site key has been configured. Please check your "
+"settings."
+msgstr ""
+"reCAPTCHA je onemogućen ili ključ stranice nije konfigurisan. Provjerite "
+"postavke."

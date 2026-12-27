@@ -1,0 +1,555 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * certificate
+#
+# Odoo Translation Bot <c3p@odoo.com>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-18 17:39+0000\n"
+"PO-Revision-Date: 2026-12-22 21:20+0000\n"
+"Last-Translator: Zvonimir Galić <zvonimir.galic@viavista.ba>\n"
+"Language-Team: Bosnian <https://translate.odoo.com/projects/odoo-20/"
+"certificate/bs/>\n"
+"Language: bs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid "A private key is required to decrypt data."
+msgstr "Za dešifrovanje podataka potreban je privatni ključ."
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__active
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__active
+msgid "Active"
+msgstr "Aktivan"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.res_config_settings_view_form
+msgid "Add, edit and delete certificates."
+msgstr "Dodavanje, uređivanje i brisanje certifikata."
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.res_config_settings_view_form
+msgid "Add, edit and delete keys."
+msgstr "Dodavanje, uređivanje i brisanje ključeva."
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_key_view_search
+msgid "Archived"
+msgstr "Arhivirano"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+msgid "Archived certificates"
+msgstr "Arhivirani certifikati"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_key_view_search
+msgid "Archived keys"
+msgstr "Arhivirani ključevi"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__date_start
+msgid "Available date"
+msgstr "Datum dostupnosti"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+msgid "CA certificates"
+msgstr "CA certifikati"
+
+#. module: certificate
+#: model:ir.model,name:certificate.model_certificate_certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__content
+#: model:ir.module.module,shortdesc:base.module_certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_list
+msgid "Certificate"
+msgstr "Certifikat"
+
+#. module: certificate
+#: model:ir.model.fields.selection,name:certificate.selection__certificate_certificate__scope__ca
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+msgid "Certificate Authority"
+msgstr "Certifikaciono tijelo"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__pkcs12_password
+msgid "Certificate Password"
+msgstr "Lozinka certifikata"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__pem_certificate
+msgid "Certificate in PEM format"
+msgstr "Certifikat u PEM formatu"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__scope
+msgid "Certificate scope"
+msgstr "Opseg certifikata"
+
+#. module: certificate
+#: model:ir.actions.act_window,name:certificate.certificate_certificate_action_view_list
+#: model_terms:ir.ui.view,arch_db:certificate.res_config_settings_view_form
+msgid "Certificates"
+msgstr "Certifikati"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.res_config_settings_view_form
+msgid "Certificates and Keys"
+msgstr "Certifikati i ključevi"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__company_id
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__company_id
+msgid "Company"
+msgstr "Kompanija"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__country_code
+msgid "Country Code"
+msgstr "Šifra države"
+
+#. module: certificate
+#: model_terms:ir.actions.act_window,help:certificate.certificate_certificate_action_view_list
+msgid "Create a first certificate"
+msgstr "Kreirajte prvi certifikat"
+
+#. module: certificate
+#: model_terms:ir.actions.act_window,help:certificate.certificate_key_action_view_list
+msgid "Create a first key"
+msgstr "Kreirajte prvi ključ"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__create_uid
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__create_uid
+msgid "Created by"
+msgstr "Kreirao"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__create_date
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__create_date
+msgid "Created on"
+msgstr "Kreirano"
+
+#. module: certificate
+#: model:ir.model,name:certificate.model_certificate_key
+msgid "Cryptographic Key"
+msgstr "Kriptografski ključ"
+
+#. module: certificate
+#: model:ir.model.fields.selection,name:certificate.selection__certificate_certificate__content_format__der
+msgid "DER"
+msgstr "DER"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__display_name
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__display_name
+msgid "Display Name"
+msgstr "Prikazani naziv"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__date_end
+msgid "Expiration date"
+msgstr "Datum isteka"
+
+#. module: certificate
+#: model:ir.model.fields.selection,name:certificate.selection__certificate_certificate__scope__general
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+msgid "General"
+msgstr "Opšte"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+msgid "General certificates"
+msgstr "Opšti certifikati"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__id
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__id
+msgid "ID"
+msgstr "ID"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_key_view_search
+msgid "Invalid"
+msgstr "Neispravno"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__issuer_cert_id
+msgid "Issuer Certificate"
+msgstr "Certifikat izdavaoca"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_key_view_list
+msgid "Key"
+msgstr "Ključ"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__pem_key
+msgid "Key bytes in PEM format"
+msgstr "Bajtovi ključa u PEM formatu"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__content
+msgid "Key file"
+msgstr "Datoteka ključa"
+
+#. module: certificate
+#: model:ir.actions.act_window,name:certificate.certificate_key_action_view_list
+#: model_terms:ir.ui.view,arch_db:certificate.res_config_settings_view_form
+msgid "Keys"
+msgstr "Ključevi"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__write_uid
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__write_uid
+msgid "Last Updated by"
+msgstr "Zadnji ažurirao"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__write_date
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__write_date
+msgid "Last Updated on"
+msgstr "Zadnje ažurirano"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__loading_error
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__loading_error
+msgid "Loading error"
+msgstr "Greška pri učitavanju"
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid "Make sure to use a private key to sign documents."
+msgstr "Za potpisivanje dokumenata obavezno koristite privatni ključ."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid "Make sure to use a public key to verify the signature of documents."
+msgstr "Za provjeru potpisa dokumenata obavezno koristite javni ključ."
+
+#. module: certificate
+#: model:ir.module.module,summary:base.module_certificate
+msgid "Manage certificate"
+msgstr "Upravljajte certifikatom"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.res_config_settings_view_form
+msgid "Manage your certificates"
+msgstr "Upravljajte svojim certifikatima"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.res_config_settings_view_form
+msgid "Manage your keys"
+msgstr "Upravljajte svojim ključevima"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__name
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__name
+msgid "Name"
+msgstr "Naziv"
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/certificate.py:0
+msgid ""
+"No private key linked to the certificate, it is required to sign documents."
+msgstr ""
+"Uz certifikat nije povezan privatni ključ, a on je potreban za potpisivanje "
+"dokumenata."
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+msgid "Not valid certificates"
+msgstr "Nevažeći certifikati"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__content_format
+msgid "Original certificate format"
+msgstr "Izvorni format certifikata"
+
+#. module: certificate
+#: model:ir.model.fields.selection,name:certificate.selection__certificate_certificate__content_format__pem
+msgid "PEM"
+msgstr "PEM"
+
+#. module: certificate
+#: model:ir.model.fields.selection,name:certificate.selection__certificate_certificate__content_format__pkcs12
+msgid "PKCS12"
+msgstr "PKCS12"
+
+#. module: certificate
+#: model:ir.model.fields,help:certificate.field_certificate_certificate__pkcs12_password
+msgid "Password to decrypt the PKS file."
+msgstr "Lozinka za dešifrovanje PKS fajla."
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_key_view_search
+msgid "Private"
+msgstr "Privatno"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__private_key_id
+msgid "Private Key"
+msgstr "Privatni ključ"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__password
+msgid "Private key password"
+msgstr "Lozinka privatnog ključa"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_key_view_search
+msgid "Public"
+msgstr "Javni"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__public_key_id
+msgid "Public Key"
+msgstr "Javni ključ"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_key__public
+msgid "Public/Private key"
+msgstr "Javni/privatni ključ"
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__serial_number
+msgid "Serial number"
+msgstr "Serijski broj"
+
+#. module: certificate
+#: model:ir.model.fields,help:certificate.field_certificate_certificate__active
+msgid "Set active to false to archive the certificate"
+msgstr "Postavite aktivno na netačno kako biste arhivirali certifikat"
+
+#. module: certificate
+#: model:ir.model.fields,help:certificate.field_certificate_key__active
+msgid "Set active to false to archive the key."
+msgstr "Postavite aktivno na netačno kako biste arhivirali ključ."
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__subject_common_name
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_list
+msgid "Subject Name"
+msgstr "Naziv subjekta"
+
+#. module: certificate
+#: model:ir.model.fields,help:certificate.field_certificate_certificate__country_code
+msgid ""
+"The ISO country code in two chars. \n"
+"You can use this field for quick search."
+msgstr ""
+"ISO oznaka države u dva slova.\n"
+"Možete koristiti za brzo pretraživanje."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/certificate.py:0
+msgid "The certificate and private key are not compatible."
+msgstr "Certifikat i privatni ključ nisu kompatibilni."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/certificate.py:0
+msgid "The certificate and public key are not compatible."
+msgstr "Certifikat i javni ključ nisu kompatibilni."
+
+#. module: certificate
+#: model:ir.model.fields,help:certificate.field_certificate_certificate__date_end
+msgid "The date on which the certificate expires"
+msgstr "Datum isteka certifikata"
+
+#. module: certificate
+#: model:ir.model.fields,help:certificate.field_certificate_certificate__date_start
+msgid "The date on which the certificate starts to be valid"
+msgstr "Datum od kojeg certifikat počinje važiti"
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid "The key size should be at least 512 bytes."
+msgstr "Veličina ključa mora biti najmanje 512 bajtova."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid "The private key could not be loaded."
+msgstr "Privatni ključ nije moguće učitati."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid "The public exponent should be 65537 (or 3 for legacy purposes)."
+msgstr ""
+"Javni eksponent mora biti 65537 (ili 3 radi kompatibilnosti sa starijim "
+"sistemima)."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid "The public key could not be loaded."
+msgstr "Javni ključ nije moguće učitati."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/certificate.py:0
+msgid "The public key from the certificate could not be loaded."
+msgstr "Javni ključ iz certifikata nije moguće učitati."
+
+#. module: certificate
+#: model:ir.model.fields,help:certificate.field_certificate_certificate__serial_number
+msgid "The serial number to add to electronic documents"
+msgstr "Serijski broj koji se dodaje elektronskim dokumentima"
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/certificate.py:0
+msgid ""
+"This certificate could not be loaded. Either the content or the password is "
+"erroneous."
+msgstr "Ovaj certifikat nije moguće učitati. Sadržaj ili lozinka nisu ispravni."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/certificate.py:0
+msgid ""
+"This certificate could not be loaded. Please provide the certificate "
+"password."
+msgstr "Ovaj certifikat nije moguće učitati. Unesite lozinku certifikata."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/certificate.py:0
+msgid "This certificate is not valid, its validity has expired."
+msgstr "Ovaj certifikat nije važeći, istekao mu je rok važenja."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+#: code:addons/certificate/tests/test_keys_certificates.py:0
+msgid ""
+"This key could not be loaded. Either its content or its password is "
+"erroneous."
+msgstr "Ovaj ključ nije moguće učitati. Sadržaj ili lozinka nisu ispravni."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid ""
+"Unsupported asymmetric cryptography algorithm '%s'. Currently supported for "
+"decryption: RSA."
+msgstr ""
+"Nepodržan algoritam asimetrične kriptografije '%s'. Trenutno je za "
+"dešifrovanje podržan: RSA."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid ""
+"Unsupported asymmetric cryptography algorithm '%s'. Currently supported for "
+"signature: EC and RSA."
+msgstr ""
+"Nepodržan algoritam asimetrične kriptografije '%s'. Trenutno su za potpis "
+"podržani: EC i RSA."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid ""
+"Unsupported asymmetric cryptography algorithm '%s'. Currently supported for "
+"signature: ED25519, EC and RSA."
+msgstr ""
+"Nepodržan algoritam asimetrične kriptografije '%s'. Trenutno su za potpis "
+"podržani: ED25519, EC i RSA."
+
+#. module: certificate
+#. odoo-python
+#: code:addons/certificate/models/key.py:0
+msgid ""
+"Unsupported asymmetric cryptography algorithm '%s'. Currently supported: EC, "
+"RSA."
+msgstr ""
+"Nepodržan algoritam asimetrične kriptografije '%s'. Trenutno su podržani: "
+"EC, RSA."
+
+#. module: certificate
+#: model:ir.model.fields,help:certificate.field_certificate_certificate__public_key_id
+msgid ""
+"Used to set a public key in case the one self-contained in the certificate "
+"is erroneus.\n"
+"                When a public key is set this way, it will be used instead "
+"of the one in the certificate.\n"
+"             "
+msgstr ""
+"Koristi se za postavljanje javnog ključa ako je onaj sadržan u certifikatu "
+"neispravan.\n"
+"                Kada se javni ključ postavi na ovaj način, koristiće se "
+"umjesto onog u certifikatu.\n"
+"             "
+
+#. module: certificate
+#: model:ir.model.fields,field_description:certificate.field_certificate_certificate__is_valid
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+msgid "Valid"
+msgstr "Odobreno"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+msgid "Valid certificates"
+msgstr "Važeći certifikati"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_form
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_list
+msgid "Validity"
+msgstr "Validnost"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_form
+msgid "certificate form"
+msgstr "obrazac certifikata"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_list
+msgid "certificate list"
+msgstr "lista certifikata"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_search
+msgid "certificate search"
+msgstr "pretraga certifikata"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_certificate_view_form
+msgid "e.g. New Certificate"
+msgstr "npr. Novi certifikat"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_key_view_form
+msgid "key form"
+msgstr "obrazac ključa"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_key_view_list
+msgid "key list"
+msgstr "lista ključeva"
+
+#. module: certificate
+#: model_terms:ir.ui.view,arch_db:certificate.certificate_key_view_search
+msgid "key search"
+msgstr "pretraga ključeva"
