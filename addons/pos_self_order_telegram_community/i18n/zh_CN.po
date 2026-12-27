@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: zh_CN\n"
+"PO-Revision-Date: 2026-12-27 12:00+0000\n"
+"Last-Translator: Community\n"
+"Language-Team: Chinese\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: pos_self_order_telegram_community
+msgid "Delivery information"
+msgstr "配送信息"
+
+#. module: pos_self_order_telegram_community
+msgid "Name"
+msgstr "姓名"
+
+#. module: pos_self_order_telegram_community
+msgid "Phone"
+msgstr "电话号码"
+
+#. module: pos_self_order_telegram_community
+msgid "Country calling code"
+msgstr "国家电话区号"
+
+#. module: pos_self_order_telegram_community
+msgid "Community"
+msgstr "小区"
+
+#. module: pos_self_order_telegram_community
+msgid "Select a community"
+msgstr "请选择小区"
+
+#. module: pos_self_order_telegram_community
+msgid "Room number"
+msgstr "房间号"
+
+#. module: pos_self_order_telegram_community
+msgid "Delivery notes"
+msgstr "配送备注"
+
+#. module: pos_self_order_telegram_community
+msgid "Edit delivery information"
+msgstr "修改配送信息"
+
+#. module: pos_self_order_telegram_community
+msgid "Cancel"
+msgstr "取消"
+
+#. module: pos_self_order_telegram_community
+msgid "Continue"
+msgstr "继续"
+
+#. module: pos_self_order_telegram_community
+msgid "Saving..."
+msgstr "正在保存…"
+
+#. module: pos_self_order_telegram_community
+msgid "Close"
+msgstr "关闭"
+
+#. module: pos_self_order_telegram_community
+msgid "Open this Mini App from Telegram to continue."
+msgstr "请从 Telegram 打开此小程序以继续。"
+
+#. module: pos_self_order_telegram_community
+msgid "A valid Telegram identity is required."
+msgstr "需要有效的 Telegram 身份。"
+
+#. module: pos_self_order_telegram_community
+msgid "Telegram ordering is not configured."
+msgstr "尚未配置 Telegram 下单。"
+
+#. module: pos_self_order_telegram_community
+msgid "The self-order default user is not configured."
+msgstr "尚未配置自助下单默认用户。"
+
+#. module: pos_self_order_telegram_community
+msgid "Please complete your contact information."
+msgstr "请填写您的联系信息。"
+
+#. module: pos_self_order_telegram_community
+msgid "Please complete your contact information before ordering."
+msgstr "请在下单前填写您的联系信息。"
+
+#. module: pos_self_order_telegram_community
+msgid "Please select a delivery preset."
+msgstr "请选择配送预设。"
+
+#. module: pos_self_order_telegram_community
+msgid "Could not save your contact information."
+msgstr "无法保存您的联系信息。"
+
+#. module: pos_self_order_telegram_community
+msgid "Connection lost. Please try again."
+msgstr "连接已断开，请重试。"
+
+#. module: pos_self_order_telegram_community
+msgid "A telephone number is required."
+msgstr "必须填写电话号码。"
+
+#. module: pos_self_order_telegram_community
+msgid "The telephone number can contain only digits and spaces."
+msgstr "电话号码只能包含数字和空格。"
+
+#. module: pos_self_order_telegram_community
+msgid "The telephone country code must be +855."
+msgstr "电话号码的国家区号必须为 +855。"
+
+#. module: pos_self_order_telegram_community
+msgid "The telephone number must not exceed 10 digits, including the leading 0."
+msgstr "电话号码不能超过 10 位数字，包括开头的 0。"
+
+#. module: pos_self_order_telegram_community
+msgid "A name is required."
+msgstr "必须填写姓名。"
+
+#. module: pos_self_order_telegram_community
+msgid "Please select a community."
+msgstr "请选择小区。"
+
+#. module: pos_self_order_telegram_community
+msgid "Please select a community from the available list."
+msgstr "请从列表中选择小区。"
+
+#. module: pos_self_order_telegram_community
+msgid "A room number is required."
+msgstr "必须填写房间号。"
+
+#. module: pos_self_order_telegram_community
+msgid "Invalid delivery notes."
+msgstr "配送备注无效。"
+
+#. module: pos_self_order_telegram_community
+msgid "Invalid contact information."
+msgstr "联系信息无效。"
+
+#. module: pos_self_order_telegram_community
+msgid "Cambodia is not configured."
+msgstr "尚未配置柬埔寨。"
+
+#. module: pos_self_order_telegram_community
+msgid "Telegram Community Ordering"
+msgstr "Telegram 小区下单"
+
+#. module: pos_self_order_telegram_community
+msgid "Telegram Community Chat ID"
+msgstr "Telegram 小区聊天 ID"
+
+#. module: pos_self_order_telegram_community
+msgid "Community State Filter"
+msgstr "小区省份筛选"
+
+#. module: pos_self_order_telegram_community
+msgid "Community Country"
+msgstr "小区国家"
+
+#. module: pos_self_order_telegram_community
+msgid "Leave empty to use contacts whose state is empty. New contacts always have an empty state."
+msgstr "留空时使用省份为空的联系人。新联系人的省份始终为空。"
+
+#. module: pos_self_order_telegram_community
+msgid "The community state must belong to Cambodia."
+msgstr "小区省份必须属于柬埔寨。"
+
+#. module: pos_self_order_telegram_community
+msgid "Telegram community ordering cannot be enabled for a restaurant POS."
+msgstr "不能为餐厅 POS 启用 Telegram 小区下单。"

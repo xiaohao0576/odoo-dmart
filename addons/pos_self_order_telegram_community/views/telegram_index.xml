@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="telegram_index" inherit_id="pos_self_order.index">
+        <xpath expr="//head/script" position="before">
+            <t t-if="request.env['pos.config'].sudo().browse(pos_config_id).telegram_community_enabled">
+                <script type="text/javascript" src="https://telegram.org/js/telegram-web-app.js"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

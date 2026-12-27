@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: km\n"
+"PO-Revision-Date: 2026-12-27 12:00+0000\n"
+"Last-Translator: Community\n"
+"Language-Team: Khmer\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: pos_self_order_telegram_community
+msgid "Delivery information"
+msgstr "ព័ត៌មានដឹកជញ្ជូន"
+
+#. module: pos_self_order_telegram_community
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+#. module: pos_self_order_telegram_community
+msgid "Phone"
+msgstr "លេខទូរស័ព្ទ"
+
+#. module: pos_self_order_telegram_community
+msgid "Country calling code"
+msgstr "លេខកូដប្រទេស"
+
+#. module: pos_self_order_telegram_community
+msgid "Community"
+msgstr "សហគមន៍"
+
+#. module: pos_self_order_telegram_community
+msgid "Select a community"
+msgstr "សូមជ្រើសរើសសហគមន៍"
+
+#. module: pos_self_order_telegram_community
+msgid "Room number"
+msgstr "លេខបន្ទប់"
+
+#. module: pos_self_order_telegram_community
+msgid "Delivery notes"
+msgstr "កំណត់ចំណាំសម្រាប់ការដឹកជញ្ជូន"
+
+#. module: pos_self_order_telegram_community
+msgid "Edit delivery information"
+msgstr "កែព័ត៌មានដឹកជញ្ជូន"
+
+#. module: pos_self_order_telegram_community
+msgid "Cancel"
+msgstr "បោះបង់"
+
+#. module: pos_self_order_telegram_community
+msgid "Continue"
+msgstr "បន្ត"
+
+#. module: pos_self_order_telegram_community
+msgid "Saving..."
+msgstr "កំពុងរក្សាទុក..."
+
+#. module: pos_self_order_telegram_community
+msgid "Close"
+msgstr "បិទ"
+
+#. module: pos_self_order_telegram_community
+msgid "Open this Mini App from Telegram to continue."
+msgstr "សូមបើក Mini App នេះពី Telegram ដើម្បីបន្ត។"
+
+#. module: pos_self_order_telegram_community
+msgid "A valid Telegram identity is required."
+msgstr "ត្រូវការអត្តសញ្ញាណ Telegram ត្រឹមត្រូវ។"
+
+#. module: pos_self_order_telegram_community
+msgid "Telegram ordering is not configured."
+msgstr "មិនទាន់បានកំណត់រចនាសម្ព័ន្ធការបញ្ជាទិញតាម Telegram ទេ។"
+
+#. module: pos_self_order_telegram_community
+msgid "The self-order default user is not configured."
+msgstr "មិនទាន់បានកំណត់អ្នកប្រើលំនាំដើមសម្រាប់ការបញ្ជាទិញដោយខ្លួនឯងទេ។"
+
+#. module: pos_self_order_telegram_community
+msgid "Please complete your contact information."
+msgstr "សូមបំពេញព័ត៌មានទំនាក់ទំនងរបស់អ្នក។"
+
+#. module: pos_self_order_telegram_community
+msgid "Please complete your contact information before ordering."
+msgstr "សូមបំពេញព័ត៌មានទំនាក់ទំនងមុនពេលបញ្ជាទិញ។"
+
+#. module: pos_self_order_telegram_community
+msgid "Please select a delivery preset."
+msgstr "សូមជ្រើសរើសជម្រើសដឹកជញ្ជូន។"
+
+#. module: pos_self_order_telegram_community
+msgid "Could not save your contact information."
+msgstr "មិនអាចរក្សាទុកព័ត៌មានទំនាក់ទំនងរបស់អ្នកបានទេ។"
+
+#. module: pos_self_order_telegram_community
+msgid "Connection lost. Please try again."
+msgstr "ការតភ្ជាប់បានដាច់។ សូមព្យាយាមម្តងទៀត។"
+
+#. module: pos_self_order_telegram_community
+msgid "A telephone number is required."
+msgstr "ត្រូវបញ្ចូលលេខទូរស័ព្ទ។"
+
+#. module: pos_self_order_telegram_community
+msgid "The telephone number can contain only digits and spaces."
+msgstr "លេខទូរស័ព្ទអាចមានតែលេខ និងចន្លោះប៉ុណ្ណោះ។"
+
+#. module: pos_self_order_telegram_community
+msgid "The telephone country code must be +855."
+msgstr "លេខកូដប្រទេសសម្រាប់ទូរស័ព្ទត្រូវតែជា +855។"
+
+#. module: pos_self_order_telegram_community
+msgid "The telephone number must not exceed 10 digits, including the leading 0."
+msgstr "លេខទូរស័ព្ទមិនត្រូវលើសពី 10 ខ្ទង់ រួមទាំងលេខ 0 នៅខាងមុខ។"
+
+#. module: pos_self_order_telegram_community
+msgid "A name is required."
+msgstr "ត្រូវបញ្ចូលឈ្មោះ។"
+
+#. module: pos_self_order_telegram_community
+msgid "Please select a community."
+msgstr "សូមជ្រើសរើសសហគមន៍។"
+
+#. module: pos_self_order_telegram_community
+msgid "Please select a community from the available list."
+msgstr "សូមជ្រើសរើសសហគមន៍ពីបញ្ជីដែលមាន។"
+
+#. module: pos_self_order_telegram_community
+msgid "A room number is required."
+msgstr "ត្រូវបញ្ចូលលេខបន្ទប់។"
+
+#. module: pos_self_order_telegram_community
+msgid "Invalid delivery notes."
+msgstr "កំណត់ចំណាំដឹកជញ្ជូនមិនត្រឹមត្រូវ។"
+
+#. module: pos_self_order_telegram_community
+msgid "Invalid contact information."
+msgstr "ព័ត៌មានទំនាក់ទំនងមិនត្រឹមត្រូវ។"
+
+#. module: pos_self_order_telegram_community
+msgid "Cambodia is not configured."
+msgstr "មិនទាន់បានកំណត់ប្រទេសកម្ពុជាទេ។"
+
+#. module: pos_self_order_telegram_community
+msgid "Telegram Community Ordering"
+msgstr "ការបញ្ជាទិញតាម Telegram សម្រាប់សហគមន៍"
+
+#. module: pos_self_order_telegram_community
+msgid "Telegram Community Chat ID"
+msgstr "លេខសម្គាល់ជជែក Telegram សម្រាប់សហគមន៍"
+
+#. module: pos_self_order_telegram_community
+msgid "Community State Filter"
+msgstr "តម្រងតាមខេត្តសម្រាប់សហគមន៍"
+
+#. module: pos_self_order_telegram_community
+msgid "Community Country"
+msgstr "ប្រទេសសហគមន៍"
+
+#. module: pos_self_order_telegram_community
+msgid "Leave empty to use contacts whose state is empty. New contacts always have an empty state."
+msgstr "ទុកទទេដើម្បីប្រើទំនាក់ទំនងដែលគ្មានខេត្ត។ ទំនាក់ទំនងថ្មីនឹងមិនមានខេត្តជានិច្ច។"
+
+#. module: pos_self_order_telegram_community
+msgid "The community state must belong to Cambodia."
+msgstr "ខេត្តសហគមន៍ត្រូវតែស្ថិតនៅកម្ពុជា។"
+
+#. module: pos_self_order_telegram_community
+msgid "Telegram community ordering cannot be enabled for a restaurant POS."
+msgstr "មិនអាចបើកការបញ្ជាទិញតាម Telegram សម្រាប់ POS ភោជនីយដ្ឋានបានទេ។"
