@@ -15,12 +15,13 @@
                     <label class="fw-bold">Name
                         <input t-ref="this.autofocusRef" type="text" class="form-control form-control-lg" t-model.proxy="this.state.name"/>
                     </label>
-                    <label class="fw-bold">Phone
-                        <div class="d-flex gap-2">
-                            <input type="text" class="form-control form-control-lg w-auto" value="+855" readonly="true" tabindex="-1" aria-label="Country calling code"/>
-                            <input type="tel" inputmode="numeric" class="form-control form-control-lg flex-grow-1" t-att-value="this.state.phoneLocal" t-on-input="this.onTelegramPhoneInput"/>
+                    <div>
+                        <label class="fw-bold" for="telegram-community-phone">Phone</label>
+                        <div class="input-group input-group-lg flex-nowrap">
+                            <span class="input-group-text flex-shrink-0" id="telegram-community-phone-code">+855</span>
+                            <input id="telegram-community-phone" type="tel" inputmode="numeric" autocomplete="tel-national" class="form-control flex-grow-1" style="min-width: 0;" aria-describedby="telegram-community-phone-code" t-att-value="this.state.phoneLocal" t-on-input="this.onTelegramPhoneInput"/>
                         </div>
-                    </label>
+                    </div>
                     <p t-if="this.telegramPhoneError" class="text-danger" t-out="this.telegramPhoneError"/>
                     <label class="fw-bold">Community
                         <select class="form-select form-select-lg" t-model.proxy="this.state.city">
