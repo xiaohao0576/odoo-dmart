@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
         <field name="arch" type="xml">
             <header position="inside">
-                <button name="action_open_telegram_customer" string="Contact customer on Telegram" type="object" icon="chat_bubble" invisible="not telegram_community_customer_url"/>
+                <button name="action_open_telegram_customer" string="Contact customer on Telegram" type="object" icon="chat_bubble" invisible="not partner_id and not telegram_community_chat_id"/>
             </header>
         </field>
     </record>

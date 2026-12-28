@@ -19,23 +19,28 @@ class PosOrder(models.Model):
         compute="_compute_telegram_community_customer_url",
     )
 
-    @api.depends("partner_id.website")
+    @api.depends("partner_id", "partner_id.website", "partner_id.phone", "telegram_community_chat_id")
     def _compute_telegram_community_customer_url(self):
         for order in self:
-            website = order.partner_id.website or ""
+            partner = order.partner_id
+            if not partner and order.telegram_community_chat_id:
+                partner = order.env["res.partner"].sudo()._telegram_community_find(order.telegram_community_chat_id)
+            website = partner.website or ""
             try:
                 url = urlsplit(website)
             except ValueError:
-                order.telegram_community_customer_url = False
-                continue
+                url = None
             if (
-                url.scheme not in ("http", "https")
+                not url
+                or url.scheme not in ("http", "https")
                 or url.netloc.lower() != "t.me"
                 or url.query
                 or url.fragment
                 or not re.fullmatch(r"/(?:[A-Za-z0-9_]{5,32}|\+[1-9][0-9]{6,14})/?", url.path)
             ):
-                order.telegram_community_customer_url = False
+                order.telegram_community_customer_url = (
+                    partner._telegram_community_website(False, partner.phone) if partner else False
+                )
                 continue
             order.telegram_community_customer_url = f"https://t.me{url.path}"
 
