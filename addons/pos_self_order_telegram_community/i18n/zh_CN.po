@@ -11,134 +11,170 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Delivery information"
 msgstr "配送信息"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Name"
 msgstr "姓名"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Phone"
 msgstr "电话号码"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Country calling code"
 msgstr "国家电话区号"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Community"
 msgstr "小区"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Select a community"
 msgstr "请选择小区"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Room number"
 msgstr "房间号"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Delivery notes"
 msgstr "配送备注"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Edit delivery information"
 msgstr "修改配送信息"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Cancel"
 msgstr "取消"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Continue"
 msgstr "继续"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Saving..."
 msgstr "正在保存…"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Close"
 msgstr "关闭"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
+#. odoo-python
 msgid "Open this Mini App from Telegram to continue."
 msgstr "请从 Telegram 打开此小程序以继续。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "A valid Telegram identity is required."
 msgstr "需要有效的 Telegram 身份。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "Telegram ordering is not configured."
 msgstr "尚未配置 Telegram 下单。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "The self-order default user is not configured."
 msgstr "尚未配置自助下单默认用户。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "Please complete your contact information."
 msgstr "请填写您的联系信息。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "Please complete your contact information before ordering."
 msgstr "请在下单前填写您的联系信息。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "Please select a delivery preset."
 msgstr "请选择配送预设。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Could not save your contact information."
 msgstr "无法保存您的联系信息。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
 msgid "Connection lost. Please try again."
 msgstr "连接已断开，请重试。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "A telephone number is required."
 msgstr "必须填写电话号码。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
+#. odoo-python
 msgid "The telephone number can contain only digits and spaces."
 msgstr "电话号码只能包含数字和空格。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "The telephone country code must be +855."
 msgstr "电话号码的国家区号必须为 +855。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-javascript
+#. odoo-python
 msgid "The telephone number must not exceed 10 digits, including the leading 0."
 msgstr "电话号码不能超过 10 位数字，包括开头的 0。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "A name is required."
 msgstr "必须填写姓名。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "Please select a community."
 msgstr "请选择小区。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "Please select a community from the available list."
 msgstr "请从列表中选择小区。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "A room number is required."
 msgstr "必须填写房间号。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "Invalid delivery notes."
 msgstr "配送备注无效。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "Invalid contact information."
 msgstr "联系信息无效。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "Cambodia is not configured."
 msgstr "尚未配置柬埔寨。"
 
@@ -167,5 +203,11 @@ msgid "The community state must belong to Cambodia."
 msgstr "小区省份必须属于柬埔寨。"
 
 #. module: pos_self_order_telegram_community
+#. odoo-python
 msgid "Telegram community ordering cannot be enabled for a restaurant POS."
 msgstr "不能为餐厅 POS 启用 Telegram 小区下单。"
+
+#. module: pos_self_order_telegram_community
+#. odoo-python
+msgid "A Telegram community contact already exists for this chat ID."
+msgstr "此聊天 ID 已有对应的 Telegram 小区联系人。"
