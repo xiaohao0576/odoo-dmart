@@ -22,6 +22,22 @@ _MAX_INIT_DATA_AGE = 86400
 
 
 class TelegramCommunityController(PosSelfOrderController):
+    @http.route("/pos-self-order/telegram/reset/<int:config_id>", auth="public", type="http", website=True)
+    def telegram_reset(self, config_id, access_token=None):
+        config = self._telegram_config(config_id=config_id)
+        if access_token and not consteq(config.access_token or "", access_token):
+            raise NotFound()
+        target = config._get_self_order_route()
+        language = request.cookies.get("frontend_lang")
+        if language:
+            lang = request.env["res.lang"].sudo()._lang_get(language)
+            if lang and lang.url_code:
+                target = f"/{lang.url_code}{target}"
+        return request.render("pos_self_order_telegram_community.reset", {
+            "target_url": target,
+            "database_name": f"pos-self-order-{config.access_token}",
+        })
+
     def _telegram_config(self, access_token=None, config_id=None, language=None):
         domain = [("telegram_community_enabled", "=", True)]
         if access_token:

@@ -211,3 +211,28 @@ msgstr "不能为餐厅 POS 启用 Telegram 小区下单。"
 #. odoo-python
 msgid "A Telegram community contact already exists for this chat ID."
 msgstr "此聊天 ID 已有对应的 Telegram 小区联系人。"
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
+msgid "Reset POS local data"
+msgstr "清除 POS 本地数据"
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
+msgid "Clearing local POS data..."
+msgstr "正在清除 POS 本地数据…"
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
+msgid "Could not clear local POS data. Please retry."
+msgstr "无法清除 POS 本地数据，请重试。"
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
+msgid "Close other tabs using this POS and retry."
+msgstr "请关闭正在使用此 POS 的其他标签页，然后重试。"
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
+msgid "Retry"
+msgstr "重试"

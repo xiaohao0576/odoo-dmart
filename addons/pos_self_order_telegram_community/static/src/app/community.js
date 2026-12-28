@@ -2,10 +2,42 @@ import { patch } from "@web/core/utils/patch";
 import { ConnectionLostError, RPCError, rpc } from "@web/core/network/rpc";
 import { _t } from "@web/core/l10n/translation";
 import { SelfOrder } from "@pos_self_order/app/services/self_order_service";
+import { SelfOrderRouter } from "@pos_self_order/app/services/self_order_router_service";
 import { PresetInfoPopup } from "@pos_self_order/app/components/preset_info_popup/preset_info_popup";
 import { CartPage } from "@pos_self_order/app/pages/cart_page/cart_page";
 import { makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import { attachTelegramPartner, bootstrap, formatPhone, fullPhone, isCommunityContactValid, localPhone } from "./telegram";
+
+patch(SelfOrderRouter.prototype, {
+    customLink(link) {
+        if (typeof link.url === "string") {
+            const path = link.url.startsWith("pos-self-order/telegram/reset/")
+                ? `/${link.url}`
+                : link.url;
+            try {
+                const url = new URL(path, window.location.href);
+                if (
+                    url.origin === window.location.origin &&
+                    /^\/(?:[a-z]{2}(?:_[a-z]{2})?\/)?pos-self-order\/telegram\/reset\/\d+\/?$/i.test(url.pathname)
+                ) {
+                    if (!url.searchParams.has("access_token")) {
+                        const token = new URL(window.location.href).searchParams.get("access_token");
+                        if (token) {
+                            url.searchParams.set("access_token", token);
+                        }
+                    }
+                    window.location.assign(url.href);
+                    return;
+                }
+            } catch (error) {
+                if (!(error instanceof TypeError)) {
+                    throw error;
+                }
+            }
+        }
+        return super.customLink(link);
+    },
+});
 
 patch(SelfOrder.prototype, {
     async initMobileData() {

@@ -135,3 +135,4 @@ The POS preset is configured with `identification = 'address'`. The first order 
 - Configure cities in Odoo's `res.city` model with Cambodia as country. The community selector uses all those cities, regardless of state, and remains empty until the customer selects one when no `city_id` is saved.
 - Enable Chinese (`zh_CN`), English, and Khmer (`km`) in Odoo and make them available in the self-order configuration as needed.
 - Use the Mini App's normal POS self-order URL with the target POS configuration; Telegram must supply valid `initData`.
+- Debug reset URL: `/pos-self-order/telegram/reset/<config_id>`. It clears local/session storage and POS self-order IndexedDB databases for this browser origin, then reloads the normal self-order page. It does not delete Odoo server records.

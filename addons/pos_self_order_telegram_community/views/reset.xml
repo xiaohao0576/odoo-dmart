@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="reset" name="Telegram POS local data reset">&lt;!DOCTYPE html&gt;
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title>Reset POS local data</title>
+            </head>
+            <body t-att-data-target="target_url" t-att-data-database="database_name">
+                <p id="telegram-reset-status">Clearing local POS data...</p>
+                <span id="telegram-reset-clearing" hidden="hidden">Clearing local POS data...</span>
+                <span id="telegram-reset-failed" hidden="hidden">Could not clear local POS data. Please retry.</span>
+                <span id="telegram-reset-blocked" hidden="hidden">Close other tabs using this POS and retry.</span>
+                <button id="telegram-reset-retry" type="button" hidden="hidden">Retry</button>
+                <script type="text/javascript" src="/pos_self_order_telegram_community/static/reset.js"></script>
+            </body>
+        </html>
+    </template>
+</odoo>

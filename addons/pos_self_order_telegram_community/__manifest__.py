@@ -7,6 +7,7 @@
     "data": [
         "views/pos_config_views.xml",
         "views/telegram_index.xml",
+        "views/reset.xml",
     ],
     "assets": {
         "pos_self_order.assets": [

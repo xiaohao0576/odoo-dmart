@@ -211,3 +211,28 @@ msgstr "មិនអាចបើកការបញ្ជាទិញតាម Te
 #. odoo-python
 msgid "A Telegram community contact already exists for this chat ID."
 msgstr "មានទំនាក់ទំនងសហគមន៍ Telegram សម្រាប់លេខសម្គាល់ជជែកនេះរួចហើយ។"
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
+msgid "Reset POS local data"
+msgstr "សម្អាតទិន្នន័យ POS ក្នុងឧបករណ៍"
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
+msgid "Clearing local POS data..."
+msgstr "កំពុងសម្អាតទិន្នន័យ POS ក្នុងឧបករណ៍..."
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
+msgid "Could not clear local POS data. Please retry."
+msgstr "មិនអាចសម្អាតទិន្នន័យ POS ក្នុងឧបករណ៍បានទេ។ សូមព្យាយាមម្តងទៀត។"
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
+msgid "Close other tabs using this POS and retry."
+msgstr "សូមបិទផ្ទាំងផ្សេងទៀតដែលប្រើ POS នេះ រួចព្យាយាមម្តងទៀត។"
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
+msgid "Retry"
+msgstr "ព្យាយាមម្តងទៀត"
