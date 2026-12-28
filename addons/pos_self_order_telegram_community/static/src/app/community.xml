@@ -68,5 +68,8 @@
                 <t t-else="">To pay at the counter</t>
             </span>
         </xpath>
+        <xpath expr="//div[hasclass('o_pos_status_base')]/button" position="attributes">
+            <attribute name="class" add="o_telegram_confirmation_home" separator=" "/>
+        </xpath>
     </t>
 </templates>

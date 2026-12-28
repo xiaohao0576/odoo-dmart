@@ -252,6 +252,15 @@ patch(CartPage.prototype, {
 });
 
 patch(ConfirmationPage.prototype, {
+    backToHome(event) {
+        if (
+            this.selfOrder.config.telegram_community_enabled &&
+            !event?.target?.closest?.("button.o_telegram_confirmation_home")
+        ) {
+            return;
+        }
+        return super.backToHome();
+    },
     async beforePrintOrder() {
         const result = await super.beforePrintOrder();
         if (result && this.selfOrder.config.telegram_community_enabled) {
