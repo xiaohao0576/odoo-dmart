@@ -26,7 +26,7 @@
                     <label class="fw-bold">Community
                         <select class="form-select form-select-lg" required="true" t-model.proxy="this.state.city">
                             <option value="">Select a community</option>
-                            <option t-foreach="this.telegramCommunities" t-as="community" t-key="community.id" t-att-value="community.id" t-out="community.name"/>
+                            <option t-foreach="this.telegramCommunities" t-as="community" t-key="community.id" t-att-value="String(community.id)" t-out="community.name"/>
                         </select>
                     </label>
                     <label class="fw-bold">Room number

@@ -133,3 +133,12 @@ class ResPartner(models.Model):
     def _load_pos_self_data_fields(self, config):
         fields = super()._load_pos_self_data_fields(config)
         return [*fields, "city_id"] if "city_id" not in fields else fields
+
+    @api.model
+    def _load_pos_self_data_read(self, records, config):
+        result = super()._load_pos_self_data_read(records, config)
+        if records:
+            cities = {partner.id: partner.city_id.id if partner.city_id else False for partner in records}
+            for partner in result:
+                partner["city_id"] = cities.get(partner["id"], False)
+        return result
