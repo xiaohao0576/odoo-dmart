@@ -53,6 +53,7 @@ The POS preset is configured with `identification = 'address'`. The first order 
 - If a customer moves to a different community, update the current community (`city`) and room (`zip`) on the existing contact. Do not add a separate history of previous community/room values to this project.
 - For a new contact, copy `state_id` from the selected `res.city` when available; otherwise store empty.
 - The form must not require a Google Places API Key and must work without address autocomplete.
+- Opening the contact popup must not focus any input or automatically open the mobile keyboard; customers focus fields themselves when editing.
 - Do not present a separate `street2` input in this phase.
 
 ### Phone input rules
