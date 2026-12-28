@@ -114,10 +114,36 @@ patch(PresetInfoPopup.prototype, {
         return "";
     },
     onTelegramPhoneInput(event) {
-        const value = event.target.value;
+        const input = event.target;
+        const value = input.value;
         const result = formatPhone(value);
-        this.state.phoneLocal = result.value || (result.invalid ? value : "");
-        event.target.value = this.state.phoneLocal;
+        if (result.invalid) {
+            this.state.phoneLocal = value;
+            return;
+        }
+        const localValue = value.trim().replace(/^\+855\s*/, "");
+        const digits = localValue.replace(/\s+/g, "");
+        const addedLeadingZero = digits && !digits.startsWith("0");
+        const prefixLength = localValue ? value.indexOf(localValue) : value.length;
+        const digitsBeforeCursor = value.slice(prefixLength, input.selectionStart ?? value.length).replace(/\s+/g, "").length;
+        const cursorDigit = Math.min(10, digitsBeforeCursor + (addedLeadingZero ? 1 : 0));
+        this.state.phoneLocal = result.value;
+        if (result.tooLong) {
+            const capped = formatPhone(digits.slice(0, addedLeadingZero ? 9 : 10));
+            this.state.phoneLocal = capped.value;
+        }
+        input.value = this.state.phoneLocal;
+        if (input.selectionStart !== null) {
+            let remaining = cursorDigit;
+            let position = 0;
+            while (position < input.value.length && remaining > 0) {
+                if (/\d/.test(input.value[position])) {
+                    remaining--;
+                }
+                position++;
+            }
+            input.setSelectionRange(position, position);
+        }
     },
     get validSelection() {
         if (!this.telegramCommunityEnabled) {

@@ -64,7 +64,7 @@ The POS preset is configured with `identification = 'address'`. The first order 
 - Example: `12345678` becomes `012 345 678`.
 - Example: `123456789` or `0123456789` becomes `012 345 6789`; the last group contains four digits for a 10-digit local number.
 - The displayed grouping spaces may be written to `res.partner.phone` in the backend. The full saved value can therefore be `+855 012 345 678`; the country code is separate from the formatted local number.
-- Reject more than 10 local digits after normalization and leading-zero handling; do not silently truncate the number. Show a validation message.
+- Reject more than 10 local digits after normalization and leading-zero handling. The frontend must not accept further digits once 10 are present: keep the first 10 and do not show extra digits in the input. The backend must still reject oversized values supplied directly.
 - Prevent invalid characters from being accepted as part of the number; spacing is allowed for readability. The minimum local digit count is not specified in this phase and must not be silently assumed.
 
 ## 5. Community list from `res.partner.city`
