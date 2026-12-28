@@ -9,7 +9,6 @@
                 <group string="Telegram Community Ordering">
                     <field name="telegram_community_enabled"/>
                     <field name="telegram_community_country_id" invisible="not telegram_community_enabled"/>
-                    <field name="telegram_community_state_id" invisible="not telegram_community_enabled"/>
                 </group>
             </div>
         </field>

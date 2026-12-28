@@ -49,6 +49,7 @@ export async function bootstrap(service) {
             config_id: service.config.id,
             access_token: service.access_token || undefined,
             telegram_init_data: webApp.initData,
+            language: service.currentLanguage?.code,
         });
         service.access_token = result.access_token;
         return result;
@@ -81,8 +82,7 @@ export function isCommunityContactValid(service, partner) {
         partner &&
         partner.name &&
         fullPhone(localPhone(partner.phone)) &&
-        partner.city &&
-        (service.telegramCommunities || []).some((city) => city.toLowerCase() === partner.city.toLowerCase()) &&
+        (service.telegramCommunities || []).some((city) => city.id === Number(partner.city_id?.id ?? partner.city_id)) &&
         partner.zip?.trim() &&
         (!partner.street || partner.street === "-" || partner.street.trim())
     );

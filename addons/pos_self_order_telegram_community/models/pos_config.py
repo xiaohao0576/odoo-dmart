@@ -10,7 +10,7 @@ class PosConfig(models.Model):
         "res.country.state",
         string="Community State Filter",
         domain="[('country_id.code', '=', 'KH')]",
-        help="Leave empty to use contacts whose state is empty. New contacts always have an empty state.",
+        help="Deprecated: community choices are now loaded from res.city without a state filter.",
     )
     telegram_community_country_id = fields.Many2one(
         "res.country",
@@ -56,31 +56,29 @@ class PosConfig(models.Model):
         if any(config.telegram_community_enabled and config.module_pos_restaurant for config in self):
             raise ValidationError(_("Telegram community ordering cannot be enabled for a restaurant POS."))
 
-    @api.constrains("telegram_community_state_id", "telegram_community_country_id")
-    def _check_telegram_community_state(self):
-        for config in self:
-            if config.telegram_community_state_id and config.telegram_community_state_id.country_id != config.telegram_community_country_id:
-                raise ValidationError(_("The community state must belong to Cambodia."))
-
-    def _telegram_community_names(self):
+    def _telegram_community_options(self):
         self.ensure_one()
         country = self.env.ref("base.kh", raise_if_not_found=False)
         if not country:
             return []
-        domain = [
-            ("country_id", "=", country.id),
-            ("state_id", "=", self.telegram_community_state_id.id if self.telegram_community_state_id else False),
-            ("city", "!=", False),
-        ]
-        records = self.env["res.partner"].sudo().with_context(active_test=False).search_read(
-            domain, ["city"], order="city"
+        return self.env["res.city"].sudo().search_read(
+            [("country_id", "=", country.id)], ["id", "name"], order="id"
         )
-        cities = {}
-        for record in records:
-            city = " ".join((record["city"] or "").split())
-            if city:
-                cities.setdefault(city.casefold(), city)
-        return sorted(cities.values(), key=lambda city: (city.casefold(), city))
+
+    def _telegram_community_city(self, city_id):
+        self.ensure_one()
+        if isinstance(city_id, bool):
+            return self.env["res.city"]
+        if isinstance(city_id, str) and city_id.isdigit():
+            city_id = int(city_id)
+        if not isinstance(city_id, int) or city_id <= 0:
+            return self.env["res.city"]
+        country = self.env.ref("base.kh", raise_if_not_found=False)
+        if not country:
+            return self.env["res.city"]
+        return self.env["res.city"].sudo().search([
+            ("id", "=", city_id), ("country_id", "=", country.id),
+        ], limit=1)
 
     @api.model
     def _load_pos_self_data_fields(self, pos_config_id):

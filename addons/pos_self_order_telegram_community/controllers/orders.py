@@ -22,7 +22,7 @@ _MAX_INIT_DATA_AGE = 86400
 
 
 class TelegramCommunityController(PosSelfOrderController):
-    def _telegram_config(self, access_token=None, config_id=None):
+    def _telegram_config(self, access_token=None, config_id=None, language=None):
         domain = [("telegram_community_enabled", "=", True)]
         if access_token:
             domain.append(("access_token", "=", access_token))
@@ -39,9 +39,16 @@ class TelegramCommunityController(PosSelfOrderController):
         user = config.self_ordering_default_user_id
         if not user:
             raise Forbidden(_("The self-order default user is not configured."))
+        available = {lang.code for lang in config.self_ordering_available_language_ids}
+        requested = [language, request.cookies.get("frontend_lang"), config.self_ordering_default_language_id.code]
+        lang = next((
+            code for code in requested
+            if isinstance(code, str) and code in available
+            and request.env["res.lang"].sudo()._get_code(code)
+        ), request.env.lang)
         return config.sudo(False).with_company(company).with_user(user).with_context(
             allowed_company_ids=company.ids,
-            lang=request.cookies.get("frontend_lang") or request.env.lang,
+            lang=lang,
         )
 
     def _telegram_identity(self, config):
@@ -139,8 +146,8 @@ class TelegramCommunityController(PosSelfOrderController):
                 raise Forbidden(_("Please select a delivery preset."))
 
     @http.route("/pos-self-order/telegram/bootstrap", auth="public", type="jsonrpc", website=True)
-    def telegram_bootstrap(self, config_id, access_token=None, telegram_init_data=None):
-        config = self._telegram_config(access_token, config_id)
+    def telegram_bootstrap(self, config_id, access_token=None, telegram_init_data=None, language=None):
+        config = self._telegram_config(access_token, config_id, language=language)
         chat_id, expires = self._telegram_verify(telegram_init_data)
         identities = request.session.get(_SESSION_KEY, {})
         identities = dict(identities) if isinstance(identities, dict) else {}
@@ -149,13 +156,13 @@ class TelegramCommunityController(PosSelfOrderController):
         partner = self._telegram_partner(config, chat_id)
         return {
             "access_token": config.access_token,
-            "communities": config._telegram_community_names(),
+            "communities": config._telegram_community_options(),
             "partner": self._telegram_partner_response(config, partner),
         }
 
     @http.route("/pos-self-order/telegram/contact", auth="public", type="jsonrpc", website=True)
-    def telegram_contact(self, access_token, values=None):
-        config = self._telegram_config(access_token)
+    def telegram_contact(self, access_token, values=None, language=None):
+        config = self._telegram_config(access_token, language=language)
         chat_id = self._telegram_identity(config)
         partner_model = config.env["res.partner"]
         partner = self._telegram_partner(config, chat_id)
@@ -174,23 +181,23 @@ class TelegramCommunityController(PosSelfOrderController):
                 "company_id": config.company_id.id,
             }
             partner = partner_model._telegram_community_create(data)
-            if partner.name != data["name"] or partner.phone != data["phone"] or partner.city != data["city"] or partner.zip != data["zip"] or partner.street != data["street"]:
+            if partner.name != data["name"] or partner.phone != data["phone"] or partner.city_id.id != data["city_id"] or partner.city != data["city"] or partner.zip != data["zip"] or partner.street != data["street"] or (partner.state_id.id if partner.state_id else False) != data["state_id"]:
                 partner.write(data)
         return {"partner": self._telegram_partner_response(config, partner)}
 
     @http.route()
-    def validate_partner(self, access_token, name=None, phone=None, street=None, zip=None, city=None, country_id=None, state_id=None, partner_id=None, email=None, preset_id=None):
+    def validate_partner(self, access_token, name=None, phone=None, street=None, zip=None, city=None, country_id=None, state_id=None, partner_id=None, email=None, preset_id=None, city_id=None):
         config = super()._verify_pos_config(access_token)
         if not config.telegram_community_enabled:
             return super().validate_partner(access_token, name, phone, street, zip, city, country_id, state_id, partner_id, email, preset_id)
         chat_id = self._telegram_identity(config)
         partner = self._telegram_partner(config, chat_id)
-        if partner and not any([name, phone, street, zip, city]):
+        if partner and not any([name, phone, street, zip, city, city_id]) and partner.city_id:
             return {"res.partner": [{"id": config.env["pos.order"]._get_signed_self_partner_id(config, partner.id)}]}
-        if not partner and not any([name, phone, street, zip, city]):
+        if not any([name, phone, street, zip, city, city_id]):
             raise Forbidden(_("Please complete your contact information."))
         result = self.telegram_contact(access_token, {
-            "name": name, "phone": phone, "street": street, "zip": zip, "city": city,
+            "name": name, "phone": phone, "street": street, "zip": zip, "city_id": city_id or city,
         })
         return {"res.partner": [result["partner"]]}
 
@@ -204,10 +211,11 @@ class TelegramCommunityController(PosSelfOrderController):
             raise Forbidden()
         self._telegram_check_order(config, order, chat_id)
         partner = self._telegram_partner(config, chat_id)
-        if not partner or not partner.phone or not (partner.city or "").strip() or not (partner.zip or "").strip():
+        if not partner or not partner.phone or not partner.city_id or not (partner.zip or "").strip():
             raise Forbidden(_("Please complete your contact information before ordering."))
         config.env["res.partner"]._telegram_community_format_phone(partner.phone)
-        if partner.city.casefold() not in {city.casefold() for city in config._telegram_community_names()}:
+        city = config._telegram_community_city(partner.city_id.id)
+        if not city:
             raise Forbidden(_("Please select a community from the available list."))
         if not order.get("preset_id"):
             raise Forbidden(_("Please select a delivery preset."))

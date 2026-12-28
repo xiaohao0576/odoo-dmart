@@ -24,9 +24,9 @@
                     </div>
                     <p t-if="this.telegramPhoneError" class="text-danger" t-out="this.telegramPhoneError"/>
                     <label class="fw-bold">Community
-                        <select class="form-select form-select-lg" t-model.proxy="this.state.city">
+                        <select class="form-select form-select-lg" required="true" t-model.proxy="this.state.city">
                             <option value="">Select a community</option>
-                            <option t-foreach="this.telegramCommunities" t-as="community" t-key="community" t-att-value="community" t-out="community"/>
+                            <option t-foreach="this.telegramCommunities" t-as="community" t-key="community.id" t-att-value="community.id" t-out="community.name"/>
                         </select>
                     </label>
                     <label class="fw-bold">Room number

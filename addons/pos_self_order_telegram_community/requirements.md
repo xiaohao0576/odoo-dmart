@@ -42,15 +42,15 @@ The POS preset is configured with `identification = 'address'`. The first order 
 | `phone` | Required. The country calling code is fixed to Cambodia `+855`, displayed read-only; customers cannot select or edit it. The local number is formatted and validated as specified below. |
 | `email` | Automatically populate `<telegram_chat_id>@t.me`, for example `741120800@t.me`. Do not show this field and do not let customers edit it. |
 | `country_id` | Automatically set to Cambodia (`base.kh`). Do not show it and do not let customers set it. |
-| `state_id` | Default empty. Do not show it and do not let customers set it. |
-| `city` | Show a selectable community list. Store the selected community name in `res.partner.city`; do not rename the backend field. |
+| `state_id` | Do not show it and do not let customers set it. Copy `res.city.state_id` when present; otherwise store empty. |
+| `city` and `city_id` | Show a selectable list sourced from `res.city`. Store both the selected city name in `res.partner.city` and its ID in `res.partner.city_id`. |
 | `zip` | Show as "Room number" in the self-order frontend only. This is a required field. Keep `zip` and its standard backend label unchanged. |
 | `street` | Repurpose as optional delivery notes, for example "Do not knock" or "Leave at the door". If empty, submit `-` to satisfy the base self-order address check. |
 
 - On a subsequent visit, a verified Telegram identity must load the existing contact and its information; the customer must not need to enter it again.
 - Allow the customer to edit their contact information. Save changes to the same `res.partner` record, never create a replacement.
 - If a customer moves to a different community, update the current community (`city`) and room (`zip`) on the existing contact. Do not add a separate history of previous community/room values to this project.
-- For a new contact, `state_id` remains empty by default. Do not infer or write a state from a selected community unless explicitly required by a future change.
+- For a new contact, copy `state_id` from the selected `res.city` when available; otherwise store empty.
 - The form must not require a Google Places API Key and must work without address autocomplete.
 - Do not present a separate `street2` input in this phase.
 
@@ -67,22 +67,23 @@ The POS preset is configured with `identification = 'address'`. The first order 
 - Reject more than 10 local digits after normalization and leading-zero handling. The frontend must not accept further digits once 10 are present: keep the first 10 and do not show extra digits in the input. The backend must still reject oversized values supplied directly.
 - Prevent invalid characters from being accepted as part of the number; spacing is allowed for readability. The minimum local digit count is not specified in this phase and must not be silently assumed.
 
-## 5. Community list from `res.partner.city`
+## 5. Community list from `res.city`
 
-- The source of selectable communities is the `city` values already configured on backend `res.partner` records. Do not introduce a separate community master table or require a separate community configuration.
-- The frontend uses `city`, not `city_id`. `city_id` is not the selection source, and it must not be implicitly populated as a new requirement.
-- Read distinct, non-empty `city` names; normalize whitespace for deduplication and display them in a stable order.
-- Filter the source records by country and state: country is Cambodia; the state filter must match the effective state context. The default effective `state_id` is empty, so the default list only includes records with empty `state_id`; do not silently include records with a different state.
-- If backend records have a non-empty `state_id` and the default filter is empty, those records do not qualify. The backend data must be aligned with the chosen filter; do not silently broaden the filter or populate a state on new contacts.
-- Only expose community names to the public frontend, not customer records, contact IDs, emails, phone numbers, or other personal data.
-- The frontend displays the community name as a selection, and writes that name to `res.partner.city` on creation or update.
-- The backend label remains `City`. Only the self-order frontend label changes to "Community".
+- The source of selectable communities is the standard `res.city` model, provided by `base_address_extended`. Do not introduce a separate community master table or read community options from existing contacts.
+- Only return cities whose `country_id` is Cambodia. Do not filter cities by `state_id`; cities with or without a state are eligible.
+- Return `id` and `name`, ordered by ascending `id`. The option label is `res.city.name` and its value is `res.city.id`. No option is selected by default.
+- If a customer's `res.partner.city_id` is empty, leave the selector empty and require manual selection, even when `res.partner.city` has text. If `city_id` has a value available in the list, display it as the selection.
+- A city ID must be provided when creating or updating a contact; an empty value is not allowed.
+- Only expose city IDs and names to the public frontend, not customer records, contact IDs, emails, phone numbers, or other personal data.
+- On contact creation/update, write the selected city name to `res.partner.city` and its ID to `res.partner.city_id`; write `res.partner.state_id` from `res.city.state_id` if set, otherwise empty. Never replace the separately entered room number with `res.city.zipcode`.
+- The backend label remains `City`. Only the self-order frontend label changes to "Community". The old POS configuration state filter is not used.
 
 ## 6. Language and frontend
 
 - Support Chinese, English, and Khmer for the added interface labels and messages.
 - The `zip` field must display "Room number" in English, with corresponding Chinese and Khmer translations.
 - The `city` field must display "Community" in English, with corresponding Chinese and Khmer translations.
+- `res.city.name` is translated in Odoo. The frontend receives only the city name for the currently selected self-order language; do not add separate city labels or hard-code translations in the module.
 - Translate the repurposed `street` label, for example "Delivery notes", and the project-specific validation and Telegram access messages.
 - Keep existing standard frontend translations where available; add project-specific translations without changing global field labels.
 - The address experience must work without Google Places, tables, or restaurant-specific steps.
@@ -104,9 +105,9 @@ The POS preset is configured with `identification = 'address'`. The first order 
 3. The first valid Telegram identity can create one contact and place an order.
 4. The same verified Telegram identity reuses the existing contact and does not create a duplicate, including after contact edits.
 5. The customer cannot enter or modify the synthetic email; it matches their verified Telegram ID.
-6. New contacts get Cambodia as country and empty state by default. Neither field is exposed to the customer.
+6. New contacts get Cambodia as country. State is copied from the selected city when available, otherwise empty. Neither field is exposed to the customer.
 7. The phone field is mandatory and has a fixed, read-only `+855` country code. The local number receives a leading `0` when absent, is grouped `3-3-3` for 9 digits or `3-3-4` for 10 digits, and cannot exceed 10 digits including that `0`; grouping spaces may be saved in the backend.
-8. The community selector displays distinct names from backend contacts matching the Cambodia and effective state filters. It does not expose personal data.
+8. The community selector displays Cambodia `res.city` records by ascending ID; no selection is made when the contact has no `city_id`. It does not expose personal data.
 9. The room number is required, while delivery notes are optional. Empty notes submit `-` to the standard backend check.
 10. Changing a community or room updates the existing contact and does not add previous-address history.
 11. The standard backend labels for `city` and `zip` remain unchanged; the frontend labels are translated in Chinese, English, and Khmer.
@@ -123,7 +124,7 @@ The POS preset is configured with `identification = 'address'`. The first order 
 - Confirmed: no custom notifications in this phase.
 - Confirmed: moving between communities updates the current contact; previous information need not be preserved.
 - Confirmed: module name is `pos_self_order_telegram_community`.
-- Confirmed: community choices come from backend `res.partner.city` values; `city_id` is not the selection source.
+- Confirmed: community choices come from backend `res.city` records; city names and IDs are written to `res.partner.city` and `res.partner.city_id`, and selected city state is copied when present.
 - Confirmed: ordering without valid Telegram identity is prohibited.
 - No minimum local phone digit count has been specified; only the maximum of 10 digits is enforced in this phase.
 
@@ -131,6 +132,6 @@ The POS preset is configured with `identification = 'address'`. The first order 
 
 - Enable `Telegram Community Ordering` on the target POS configuration. Leave its restaurant business setting disabled and configure a delivery preset with `identification = address`; enabling the feature turns on POS presets by default.
 - Set the `pos_self_order_telegram_community.bot_token` Odoo system parameter to the real Telegram Bot Token, or copy `.env.example` to `.env` in this module and set `TELEGRAM_BOT_TOKEN`. The process environment variable of the same name also works and takes precedence. Do not commit the real token.
-- Configure backend contacts with Cambodia as country, the intended state filter, and the community name in `city`. The default state filter is empty; in that case contacts with a non-empty state are not selectable.
+- Configure cities in Odoo's `res.city` model with Cambodia as country. The community selector uses all those cities, regardless of state, and remains empty until the customer selects one when no `city_id` is saved.
 - Enable Chinese (`zh_CN`), English, and Khmer (`km`) in Odoo and make them available in the self-order configuration as needed.
 - Use the Mini App's normal POS self-order URL with the target POS configuration; Telegram must supply valid `initData`.

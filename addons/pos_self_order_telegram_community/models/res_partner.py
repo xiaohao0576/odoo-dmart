@@ -88,16 +88,14 @@ class ResPartner(models.Model):
         if not isinstance(values, dict):
             raise ValidationError(_("Invalid contact information."))
         name = values.get("name")
-        city = values.get("city")
+        city = config._telegram_community_city(values.get("city_id"))
         room = values.get("zip")
         street = values.get("street")
         if not isinstance(name, str) or not name.strip():
             raise ValidationError(_("A name is required."))
-        if not isinstance(city, str) or not city.strip():
+        if not values.get("city_id"):
             raise ValidationError(_("Please select a community."))
-        city = " ".join(city.split())
-        allowed = {option.casefold(): option for option in config._telegram_community_names()}
-        if city.casefold() not in allowed:
+        if not city:
             raise ValidationError(_("Please select a community from the available list."))
         if not isinstance(room, str) or not room.strip():
             raise ValidationError(_("A room number is required."))
@@ -109,11 +107,12 @@ class ResPartner(models.Model):
         return {
             "name": name.strip(),
             "phone": self._telegram_community_format_phone(values.get("phone")),
-            "city": allowed[city.casefold()],
+            "city": city.name,
+            "city_id": city.id,
             "zip": room.strip(),
             "street": (street or "").strip() or "-",
             "country_id": country.id,
-            "state_id": False,
+            "state_id": city.state_id.id if city.state_id else False,
         }
 
     def _telegram_community_public_values(self):
@@ -124,7 +123,13 @@ class ResPartner(models.Model):
             "email": self.email,
             "street": self.street if self.street != "-" else "",
             "city": self.city,
+            "city_id": self.city_id.id if self.city_id else False,
             "zip": self.zip,
             "country_id": self.country_id.id,
             "state_id": self.state_id.id if self.state_id else False,
         }
+
+    @api.model
+    def _load_pos_self_data_fields(self, config):
+        fields = super()._load_pos_self_data_fields(config)
+        return [*fields, "city_id"] if "city_id" not in fields else fields

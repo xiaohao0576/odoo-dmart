@@ -159,8 +159,8 @@ msgid "Community Country"
 msgstr "小区国家"
 
 #. module: pos_self_order_telegram_community
-msgid "Leave empty to use contacts whose state is empty. New contacts always have an empty state."
-msgstr "留空时使用省份为空的联系人。新联系人的省份始终为空。"
+msgid "Deprecated: community choices are now loaded from res.city without a state filter."
+msgstr "已弃用：小区选项现在从 res.city 加载，不按省份筛选。"
 
 #. module: pos_self_order_telegram_community
 msgid "The community state must belong to Cambodia."

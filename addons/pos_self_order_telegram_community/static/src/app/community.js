@@ -88,9 +88,9 @@ patch(PresetInfoPopup.prototype, {
         this.state.name = partner?.name || "";
         this.state.phoneLocal = formatPhone(localPhone(partner?.phone)).value;
         this.state.street = partner?.street === "-" ? "" : partner?.street || "";
-        this.state.city = this.telegramCommunities.find(
-            (city) => city.toLowerCase() === partner?.city?.toLowerCase()
-        ) || partner?.city || "";
+        const partnerCityId = Number(partner?.city_id?.id ?? partner?.city_id);
+        const existingCity = this.telegramCommunities.find((city) => city.id === partnerCityId);
+        this.state.city = String(existingCity?.id || "");
         this.state.zip = partner?.zip || "";
         this.state.phoneError = false;
     },
@@ -154,7 +154,7 @@ patch(PresetInfoPopup.prototype, {
             fullPhone(this.state.phoneLocal) &&
             !this.telegramPhoneError &&
             this.state.city &&
-            this.telegramCommunities.includes(this.state.city) &&
+            this.telegramCommunities.some((city) => String(city.id) === String(this.state.city)) &&
             this.state.zip?.trim()
         );
     },
@@ -170,10 +170,11 @@ patch(PresetInfoPopup.prototype, {
         try {
             const result = await rpc("/pos-self-order/telegram/contact", {
                 access_token: this.selfOrder.access_token,
+                language: this.selfOrder.currentLanguage?.code,
                 values: {
                     name: this.state.name,
                     phone: fullPhone(this.state.phoneLocal),
-                    city: this.state.city,
+                    city_id: Number(this.state.city),
                     zip: this.state.zip,
                     street: this.state.street || "",
                 },
