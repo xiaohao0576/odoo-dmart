@@ -11,7 +11,7 @@ from werkzeug.exceptions import Forbidden, NotFound, Unauthorized
 
 from odoo import _, http
 from odoo.addons.pos_self_order.controllers.orders import PosSelfOrderController
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.http import request
 from odoo.tools import consteq
 
@@ -140,6 +140,13 @@ class TelegramCommunityController(PosSelfOrderController):
             **partner._telegram_community_public_values(),
         }
 
+    def _telegram_open_order(self, config, chat_id):
+        return config.env["pos.order"].sudo().search([
+            ("config_id", "=", config.id),
+            ("telegram_community_chat_id", "=", chat_id),
+            ("state", "=", "draft"),
+        ], limit=1)
+
     def _telegram_check_order(self, config, order, chat_id):
         if not isinstance(order, dict):
             raise Forbidden()
@@ -170,10 +177,13 @@ class TelegramCommunityController(PosSelfOrderController):
         identities[str(config.id)] = {"chat_id": chat_id, "expires": expires}
         request.session[_SESSION_KEY] = identities
         partner = self._telegram_partner(config, chat_id)
+        open_order = self._telegram_open_order(config, chat_id)
         return {
             "access_token": config.access_token,
+            "chat_id": chat_id,
             "communities": config._telegram_community_options(),
             "partner": self._telegram_partner_response(config, partner),
+            "orders": self._generate_return_values(open_order, config) if open_order else {},
         }
 
     @http.route("/pos-self-order/telegram/contact", auth="public", type="jsonrpc", website=True)
@@ -235,6 +245,11 @@ class TelegramCommunityController(PosSelfOrderController):
             raise Forbidden(_("Please select a community from the available list."))
         if not order.get("preset_id"):
             raise Forbidden(_("Please select a delivery preset."))
+        # Serialize new submissions for this contact, including different browser tabs.
+        config.env.cr.execute("SELECT id FROM res_partner WHERE id = %s FOR UPDATE", [partner.id])
+        open_order = self._telegram_open_order(config, chat_id)
+        if open_order and open_order.uuid != order.get("uuid") and str(open_order.id) != str(order.get("id")):
+            raise UserError(_("You already have an unpaid order. Please complete or cancel it before placing a new order."))
         order = {
             **order,
             "partner_id": config.env["pos.order"]._get_signed_self_partner_id(config, partner.id),
@@ -263,6 +278,9 @@ class TelegramCommunityController(PosSelfOrderController):
             ("telegram_community_chat_id", "=", chat_id),
             ("config_id", "=", config.id),
         ])
+        open_order = self._telegram_open_order(config, chat_id)
+        if open_order:
+            orders = orders.filtered(lambda order: order.state != "draft" or order == open_order) | open_order
         return self._generate_return_values(orders, config) if orders else {}
 
     @http.route()

@@ -38,6 +38,20 @@ export function telegramAccessMessage() {
     return _t("Open this Mini App from Telegram to continue.");
 }
 
+export function telegramServiceUrl(username, order, chatId, amount) {
+    const serviceUsername = typeof username === "string" ? username.trim().replace(/^@/, "") : "";
+    if (!/^[A-Za-z0-9_]{5,32}$/.test(serviceUsername) || !chatId || !order) {
+        return false;
+    }
+    const message = [
+        "Hello, I would like to ask about my order and complete the payment.",
+        `Order number: ${order.pos_reference || ""}`,
+        `Order amount: ${amount}`,
+        `Telegram chat ID: ${chatId}`,
+    ].join("\n");
+    return `https://t.me/${serviceUsername}?text=${encodeURIComponent(message)}`;
+}
+
 export async function bootstrap(service) {
     const webApp = window.Telegram?.WebApp;
     if (!webApp?.initData) {

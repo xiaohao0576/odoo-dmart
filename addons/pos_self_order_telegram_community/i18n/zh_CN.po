@@ -282,3 +282,67 @@ msgstr "请关闭正在使用此 POS 的其他标签页，然后重试。"
 #: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
 msgid "Retry"
 msgstr "重试"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.xml:0
+msgid "Contact customer service to complete payment"
+msgstr "请联系客服完成付款"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.xml:0
+msgid "Contact customer service"
+msgstr "联系客服"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.js:0
+msgid "Customer service is not configured yet."
+msgstr "尚未配置客服。"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.js:0
+msgid "Could not open customer service. Please reopen the Mini App and try again."
+msgstr "无法打开客服。请重新打开小程序后重试。"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.js:0
+msgid "Please open this Mini App from Telegram to contact customer service."
+msgstr "请从 Telegram 打开此小程序以联系客服。"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.js:0
+msgid "Could not open customer service. Please try again."
+msgstr "无法打开客服，请重试。"
+
+#. module: pos_self_order_telegram_community
+#: model:ir.model.fields,field_description:pos_self_order_telegram_community.field_pos_config__telegram_community_service_username
+msgid "Telegram Customer Service Username"
+msgstr "Telegram 客服用户名"
+
+#. module: pos_self_order_telegram_community
+#: model:ir.model.fields,help:pos_self_order_telegram_community.field_pos_config__telegram_community_service_username
+msgid "Telegram username for customer service, with or without @."
+msgstr "客服的 Telegram 用户名，可带或不带 @。"
+
+#. module: pos_self_order_telegram_community
+#. odoo-python
+#: code:addons/pos_self_order_telegram_community/models/pos_config.py:0
+msgid "Enter a valid Telegram username (5 to 32 letters, digits or underscores)."
+msgstr "请输入有效的 Telegram 用户名（5 至 32 个字母、数字或下划线）。"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.xml:0
+msgid "Back to home"
+msgstr "返回首页"
+
+#. module: pos_self_order_telegram_community
+#. odoo-python
+#: code:addons/pos_self_order_telegram_community/controllers/orders.py:0
+msgid "You already have an unpaid order. Please complete or cancel it before placing a new order."
+msgstr "您已有一笔未付款订单。请先完成付款或取消该订单，再下新订单。"

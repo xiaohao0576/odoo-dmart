@@ -17,6 +17,7 @@
 - Customers place an order, and staff contact them to arrange offline transfer or payment.
 - Cashiers can record payment in the Odoo backend or normal POS interface and move the POS order from `New` to `Paid`.
 - The initial phase does not require custom notifications, including Telegram, email, or SMS notifications. Do not implement a custom sender or modify `action_send_self_order_receipt()` for this phase.
+- The confirmation page automatically opens a Telegram chat with customer service after order confirmation; this is a user-initiated link, not an outbound notification.
 - Existing standard Odoo behavior is not to be changed for notifications; this project does not guarantee a new or automatic notification in this phase.
 - Delivery progress, driver assignment, dispatch, delivery completion, and live tracking are not in scope.
 
@@ -87,6 +88,8 @@ The POS preset is configured with `identification = 'address'`. The first order 
 - Translate the repurposed `street` label, for example "Delivery notes", and the project-specific validation and Telegram access messages.
 - Keep existing standard frontend translations where available; add project-specific translations without changing global field labels.
 - The address experience must work without Google Places, tables, or restaurant-specific steps.
+- The POS configuration exposes `telegram_community_service_username` for staff to configure. The confirmation page shows "Contact customer service to complete payment" and the amount when unpaid, and automatically opens the configured Telegram username through `openTelegramLink` on entry after confirmation. The prefilled English message includes `pos.order.pos_reference` as the order number, the amount and verified Telegram chat ID, but not order details. The user sends it themselves.
+- The standard confirmation-page click-to-home behavior is unchanged. Opening customer service does not navigate the Mini App away from the confirmation page; clicking it can return home. The standard single-draft rule applies: a customer cannot start another order while a draft exists; the draft must be paid or canceled first. The current draft is restored on reopening, including from another browser, and the backend rejects new submissions while a draft exists.
 
 ## 7. Technical and security requirements
 

@@ -57,4 +57,16 @@
             <div t-if="this.selfOrder.telegramAccessError" class="alert alert-danger m-2" role="alert" t-out="this.selfOrder.telegramAccessError"/>
         </xpath>
     </t>
+    <t t-name="pos_self_order_telegram_community.ConfirmationPage" t-inherit="pos_self_order.ConfirmationPage" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('o_pos_order_due_label')]/parent::div/parent::t" position="attributes">
+            <attribute name="t-if">this.selfOrder.config.telegram_community_enabled ? this.confirmedOrder.state !== 'paid' : this.state.payment and this.confirmedOrder.state !== 'paid'</attribute>
+        </xpath>
+        <xpath expr="//span[hasclass('o_pos_order_due_label')]" position="replace">
+            <span class="o_pos_order_due_label mt-2 fw-bold text-uppercase text-400 mt-2">
+                <t t-if="this.selfOrder.config.telegram_community_enabled">Contact customer service to complete payment</t>
+                <t t-elif="this.selfOrder.config.self_ordering_mode === 'kiosk' and this.selfOrder.models['pos.payment.method'].find((pm) => pm.type === 'cash')">To pay in cash at the counter</t>
+                <t t-else="">To pay at the counter</t>
+            </span>
+        </xpath>
+    </t>
 </templates>

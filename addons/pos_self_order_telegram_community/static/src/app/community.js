@@ -5,8 +5,9 @@ import { SelfOrder } from "@pos_self_order/app/services/self_order_service";
 import { SelfOrderRouter } from "@pos_self_order/app/services/self_order_router_service";
 import { PresetInfoPopup } from "@pos_self_order/app/components/preset_info_popup/preset_info_popup";
 import { CartPage } from "@pos_self_order/app/pages/cart_page/cart_page";
+import { ConfirmationPage } from "@pos_self_order/app/pages/confirmation_page/confirmation_page";
 import { makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
-import { attachTelegramPartner, bootstrap, formatPhone, fullPhone, isCommunityContactValid, localPhone } from "./telegram";
+import { attachTelegramPartner, bootstrap, formatPhone, fullPhone, isCommunityContactValid, localPhone, telegramServiceUrl } from "./telegram";
 
 patch(SelfOrderRouter.prototype, {
     customLink(link) {
@@ -47,6 +48,7 @@ patch(SelfOrder.prototype, {
         this.ordering = false;
         this.telegramCommunities = [];
         this.telegramContact = false;
+        this.telegramChatId = false;
         this.telegramAccessError = false;
         const result = await bootstrap(this);
         if (result.error) {
@@ -54,8 +56,17 @@ patch(SelfOrder.prototype, {
             return;
         }
         this.telegramCommunities = result.communities || [];
+        this.telegramChatId = result.chat_id || false;
         if (result.partner) {
             attachTelegramPartner(this, result.partner);
+        }
+        if (result.orders?.["pos.order"]?.length) {
+            const loaded = this.models.connectNewData(result.orders);
+            const openOrder = loaded["pos.order"].find((order) => order.state === "draft");
+            if (openOrder) {
+                this.selectedOrderUuid = openOrder.uuid;
+            }
+            this.data.debouncedSynchronizeLocalDataInIndexedDB();
         }
         if (this.access_token && !this.isSelfSnoozed) {
             if (this.session || this.models["pos.preset"].filter((p) => p.use_timing).length > 0) {
@@ -237,5 +248,67 @@ patch(CartPage.prototype, {
     },
     async openTelegramContact() {
         await this.selfOrder.openTelegramContact();
+    },
+});
+
+patch(ConfirmationPage.prototype, {
+    async beforePrintOrder() {
+        const result = await super.beforePrintOrder();
+        if (result && this.selfOrder.config.telegram_community_enabled) {
+            this.openTelegramCustomerService(this.confirmedOrder);
+        }
+        return result;
+    },
+    openTelegramCustomerService(order) {
+        if (!order) {
+            return;
+        }
+        const orderKey = this.props.orderAccessToken || order.access_token || order.uuid || order.id;
+        const opened = this.selfOrder.telegramServiceOpenedOrders ||= new Set();
+        if (opened.has(orderKey)) {
+            return;
+        }
+        const storageKey = `pos_self_order_telegram_service_opened_${this.selfOrder.config.id}_${orderKey}`;
+        try {
+            if (window.sessionStorage.getItem(storageKey)) {
+                opened.add(orderKey);
+                return;
+            }
+        } catch (error) {
+            console.warn("Could not read Telegram customer-service state", error);
+        }
+        const username = this.selfOrder.config.telegram_community_service_username;
+        const webApp = window.Telegram?.WebApp;
+        if (!username?.trim()) {
+            this.selfOrder.notification.add(_t("Customer service is not configured yet."), { type: "warning" });
+            return;
+        }
+        const url = telegramServiceUrl(
+            username,
+            order,
+            this.selfOrder.telegramChatId,
+            this.selfOrder.formatMonetary(order?.amount_total || 0)
+        );
+        if (!url) {
+            this.selfOrder.notification.add(_t("Could not open customer service. Please reopen the Mini App and try again."), { type: "warning" });
+            return;
+        }
+        if (typeof webApp?.openTelegramLink !== "function") {
+            this.selfOrder.notification.add(_t("Please open this Mini App from Telegram to contact customer service."), { type: "warning" });
+            return;
+        }
+        try {
+            webApp.openTelegramLink(url);
+        } catch (error) {
+            console.error("Could not open Telegram customer service", error);
+            this.selfOrder.notification.add(_t("Could not open customer service. Please try again."), { type: "warning" });
+            return;
+        }
+        opened.add(orderKey);
+        try {
+            window.sessionStorage.setItem(storageKey, "1");
+        } catch (error) {
+            console.warn("Could not persist Telegram customer-service state", error);
+        }
     },
 });

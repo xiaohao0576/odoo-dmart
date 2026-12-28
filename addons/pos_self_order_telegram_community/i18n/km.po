@@ -282,3 +282,67 @@ msgstr "សូមបិទផ្ទាំងផ្សេងទៀតដែលប
 #: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.reset
 msgid "Retry"
 msgstr "ព្យាយាមម្តងទៀត"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.xml:0
+msgid "Contact customer service to complete payment"
+msgstr "សូមទាក់ទងសេវាអតិថិជនដើម្បីបញ្ចប់ការទូទាត់"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.xml:0
+msgid "Contact customer service"
+msgstr "ទាក់ទងសេវាអតិថិជន"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.js:0
+msgid "Customer service is not configured yet."
+msgstr "មិនទាន់បានកំណត់រចនាសម្ព័ន្ធសេវាអតិថិជនទេ។"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.js:0
+msgid "Could not open customer service. Please reopen the Mini App and try again."
+msgstr "មិនអាចបើកសេវាអតិថិជនបានទេ។ សូមបើក Mini App ឡើងវិញ ហើយព្យាយាមម្តងទៀត។"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.js:0
+msgid "Please open this Mini App from Telegram to contact customer service."
+msgstr "សូមបើក Mini App នេះពី Telegram ដើម្បីទាក់ទងសេវាអតិថិជន។"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.js:0
+msgid "Could not open customer service. Please try again."
+msgstr "មិនអាចបើកសេវាអតិថិជនបានទេ។ សូមព្យាយាមម្តងទៀត។"
+
+#. module: pos_self_order_telegram_community
+#: model:ir.model.fields,field_description:pos_self_order_telegram_community.field_pos_config__telegram_community_service_username
+msgid "Telegram Customer Service Username"
+msgstr "ឈ្មោះអ្នកប្រើ Telegram របស់សេវាអតិថិជន"
+
+#. module: pos_self_order_telegram_community
+#: model:ir.model.fields,help:pos_self_order_telegram_community.field_pos_config__telegram_community_service_username
+msgid "Telegram username for customer service, with or without @."
+msgstr "ឈ្មោះអ្នកប្រើ Telegram របស់សេវាអតិថិជន អាចមាន ឬគ្មាន @ ក៏បាន។"
+
+#. module: pos_self_order_telegram_community
+#. odoo-python
+#: code:addons/pos_self_order_telegram_community/models/pos_config.py:0
+msgid "Enter a valid Telegram username (5 to 32 letters, digits or underscores)."
+msgstr "សូមបញ្ចូលឈ្មោះអ្នកប្រើ Telegram ត្រឹមត្រូវ (5 ដល់ 32 អក្សរ លេខ ឬសញ្ញា _)។"
+
+#. module: pos_self_order_telegram_community
+#. odoo-javascript
+#: code:addons/pos_self_order_telegram_community/static/src/app/community.xml:0
+msgid "Back to home"
+msgstr "ត្រឡប់ទៅទំព័រដើម"
+
+#. module: pos_self_order_telegram_community
+#. odoo-python
+#: code:addons/pos_self_order_telegram_community/controllers/orders.py:0
+msgid "You already have an unpaid order. Please complete or cancel it before placing a new order."
+msgstr "អ្នកមានការបញ្ជាទិញមួយដែលមិនទាន់បង់ប្រាក់។ សូមបញ្ចប់ការទូទាត់ ឬបោះបង់ការបញ្ជាទិញនេះ មុនពេលបញ្ជាទិញថ្មី។"

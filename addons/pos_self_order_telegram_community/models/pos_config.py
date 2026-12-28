@@ -1,3 +1,5 @@
+import re
+
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -6,6 +8,10 @@ class PosConfig(models.Model):
     _inherit = "pos.config"
 
     telegram_community_enabled = fields.Boolean(string="Telegram Community Ordering")
+    telegram_community_service_username = fields.Char(
+        string="Telegram Customer Service Username",
+        help="Telegram username for customer service, with or without @.",
+    )
     telegram_community_state_id = fields.Many2one(
         "res.country.state",
         string="Community State Filter",
@@ -56,6 +62,14 @@ class PosConfig(models.Model):
         if any(config.telegram_community_enabled and config.module_pos_restaurant for config in self):
             raise ValidationError(_("Telegram community ordering cannot be enabled for a restaurant POS."))
 
+    @api.constrains("telegram_community_service_username")
+    def _check_telegram_community_service_username(self):
+        for config in self:
+            value = (config.telegram_community_service_username or "").strip()
+            username = value.removeprefix("@")
+            if value and not re.fullmatch(r"[A-Za-z0-9_]{5,32}", username):
+                raise ValidationError(_("Enter a valid Telegram username (5 to 32 letters, digits or underscores)."))
+
     def _telegram_community_options(self):
         self.ensure_one()
         country = self.env.ref("base.kh", raise_if_not_found=False)
@@ -82,4 +96,8 @@ class PosConfig(models.Model):
 
     @api.model
     def _load_pos_self_data_fields(self, pos_config_id):
-        return [*super()._load_pos_self_data_fields(pos_config_id), "telegram_community_enabled"]
+        return [
+            *super()._load_pos_self_data_fields(pos_config_id),
+            "telegram_community_enabled",
+            "telegram_community_service_username",
+        ]
