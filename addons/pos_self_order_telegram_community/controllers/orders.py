@@ -70,11 +70,14 @@ class TelegramCommunityController(PosSelfOrderController):
     def _telegram_identity(self, config):
         if not config.telegram_community_enabled:
             return False
-        sessions = request.session.get(_SESSION_KEY, {})
-        identity = sessions.get(str(config.id), {}) if isinstance(sessions, dict) else {}
+        identity = self._telegram_session_identity(config)
         if not identity or identity.get("expires", 0) <= int(time.time()) or not identity.get("chat_id"):
             raise Unauthorized(_("Open this Mini App from Telegram to continue."))
         return identity["chat_id"]
+
+    def _telegram_session_identity(self, config):
+        sessions = request.session.get(_SESSION_KEY, {})
+        return sessions.get(str(config.id), {}) if isinstance(sessions, dict) else {}
 
     def _telegram_token(self):
         if token := os.environ.get("TELEGRAM_BOT_TOKEN"):
@@ -125,7 +128,8 @@ class TelegramCommunityController(PosSelfOrderController):
                 chat = json.loads(data["chat"])
                 if not isinstance(chat, dict) or chat.get("type") != "private" or chat.get("id") != user["id"]:
                     raise ValueError
-            return str(user["id"]), min(now + _MAX_INIT_DATA_AGE, auth_date + _MAX_INIT_DATA_AGE)
+            username = user.get("username")
+            return str(user["id"]), min(now + _MAX_INIT_DATA_AGE, auth_date + _MAX_INIT_DATA_AGE), username if isinstance(username, str) else False
         except (ValueError, TypeError, UnicodeError):
             raise Unauthorized(_("A valid Telegram identity is required.")) from None
 
@@ -171,10 +175,10 @@ class TelegramCommunityController(PosSelfOrderController):
     @http.route("/pos-self-order/telegram/bootstrap", auth="public", type="jsonrpc", website=True)
     def telegram_bootstrap(self, config_id, access_token=None, telegram_init_data=None, language=None):
         config = self._telegram_config(access_token, config_id, language=language)
-        chat_id, expires = self._telegram_verify(telegram_init_data)
+        chat_id, expires, username = self._telegram_verify(telegram_init_data)
         identities = request.session.get(_SESSION_KEY, {})
         identities = dict(identities) if isinstance(identities, dict) else {}
-        identities[str(config.id)] = {"chat_id": chat_id, "expires": expires}
+        identities[str(config.id)] = {"chat_id": chat_id, "expires": expires, "username": username}
         request.session[_SESSION_KEY] = identities
         partner = self._telegram_partner(config, chat_id)
         open_order = self._telegram_open_order(config, chat_id)
@@ -192,7 +196,8 @@ class TelegramCommunityController(PosSelfOrderController):
         chat_id = self._telegram_identity(config)
         partner_model = config.env["res.partner"]
         partner = self._telegram_partner(config, chat_id)
-        data = partner_model._telegram_community_contact_values(config, values)
+        username = self._telegram_session_identity(config).get("username")
+        data = partner_model._telegram_community_contact_values(config, values, telegram_username=username)
         if partner:
             data = {
                 **data,
@@ -207,7 +212,7 @@ class TelegramCommunityController(PosSelfOrderController):
                 "company_id": config.company_id.id,
             }
             partner = partner_model._telegram_community_create(data)
-            if partner.name != data["name"] or partner.phone != data["phone"] or partner.city_id.id != data["city_id"] or partner.city != data["city"] or partner.zip != data["zip"] or partner.street != data["street"] or (partner.state_id.id if partner.state_id else False) != data["state_id"]:
+            if partner.name != data["name"] or partner.phone != data["phone"] or partner.city_id.id != data["city_id"] or partner.city != data["city"] or partner.zip != data["zip"] or partner.street != data["street"] or (partner.state_id.id if partner.state_id else False) != data["state_id"] or (partner.website or False) != data["website"]:
                 partner.write(data)
         return {"partner": self._telegram_partner_response(config, partner)}
 

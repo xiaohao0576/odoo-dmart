@@ -45,6 +45,24 @@ class ResPartner(models.Model):
         return "+855 " + " ".join(part for part in parts if part)
 
     @api.model
+    def _telegram_community_website(self, username, phone):
+        if isinstance(username, str):
+            username = username.strip().removeprefix("@")
+            if re.fullmatch(r"[A-Za-z0-9_]{5,32}", username):
+                return f"https://t.me/{username}"
+        if isinstance(phone, str):
+            digits = re.sub(r"[\s().-]", "", phone)
+            if digits.startswith("+855"):
+                digits = digits[4:]
+            elif digits.startswith("855"):
+                digits = digits[3:]
+            if digits.startswith("0"):
+                digits = digits[1:]
+            if re.fullmatch(r"[1-9][0-9]{5,8}", digits):
+                return f"https://t.me/+855{digits}"
+        return False
+
+    @api.model
     def _telegram_community_find(self, chat_id):
         partners = self.sudo().with_context(active_test=False)
         partner = partners.search(
@@ -84,7 +102,7 @@ class ResPartner(models.Model):
             return partner
 
     @api.model
-    def _telegram_community_contact_values(self, config, values):
+    def _telegram_community_contact_values(self, config, values, telegram_username=None):
         if not isinstance(values, dict):
             raise ValidationError(_("Invalid contact information."))
         name = values.get("name")
@@ -104,9 +122,11 @@ class ResPartner(models.Model):
         country = self.env.ref("base.kh", raise_if_not_found=False)
         if not country:
             raise ValidationError(_("Cambodia is not configured."))
+        phone = self._telegram_community_format_phone(values.get("phone"))
         return {
             "name": name.strip(),
-            "phone": self._telegram_community_format_phone(values.get("phone")),
+            "phone": phone,
+            "website": self._telegram_community_website(telegram_username, phone),
             "city": city.name,
             "city_id": city.id,
             "zip": room.strip(),

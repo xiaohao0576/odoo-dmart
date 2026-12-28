@@ -346,3 +346,14 @@ msgstr "返回首页"
 #: code:addons/pos_self_order_telegram_community/controllers/orders.py:0
 msgid "You already have an unpaid order. Please complete or cancel it before placing a new order."
 msgstr "您已有一笔未付款订单。请先完成付款或取消该订单，再下新订单。"
+
+#. module: pos_self_order_telegram_community
+#: model_terms:ir.ui.view,arch_db:pos_self_order_telegram_community.pos_order_form_telegram_community
+msgid "Contact customer on Telegram"
+msgstr "通过 Telegram 联系客户"
+
+#. module: pos_self_order_telegram_community
+#. odoo-python
+#: code:addons/pos_self_order_telegram_community/models/pos_order.py:0
+msgid "No Telegram contact link is available for this customer."
+msgstr "此客户没有可用的 Telegram 联系链接。"

@@ -1,4 +1,8 @@
-from odoo import fields, models
+import re
+from urllib.parse import urlsplit
+
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 class PosOrder(models.Model):
@@ -10,3 +14,37 @@ class PosOrder(models.Model):
         copy=False,
         groups="point_of_sale.group_pos_user",
     )
+    telegram_community_customer_url = fields.Char(
+        string="Telegram Customer URL",
+        compute="_compute_telegram_community_customer_url",
+    )
+
+    @api.depends("partner_id.website")
+    def _compute_telegram_community_customer_url(self):
+        for order in self:
+            website = order.partner_id.website or ""
+            try:
+                url = urlsplit(website)
+            except ValueError:
+                order.telegram_community_customer_url = False
+                continue
+            if (
+                url.scheme not in ("http", "https")
+                or url.netloc.lower() != "t.me"
+                or url.query
+                or url.fragment
+                or not re.fullmatch(r"/(?:[A-Za-z0-9_]{5,32}|\+[1-9][0-9]{6,14})/?", url.path)
+            ):
+                order.telegram_community_customer_url = False
+                continue
+            order.telegram_community_customer_url = f"https://t.me{url.path}"
+
+    def action_open_telegram_customer(self):
+        self.ensure_one()
+        if not self.telegram_community_customer_url:
+            raise UserError(_("No Telegram contact link is available for this customer."))
+        return {
+            "type": "ir.actions.act_url",
+            "url": self.telegram_community_customer_url,
+            "target": "new",
+        }

@@ -42,6 +42,7 @@ The POS preset is configured with `identification = 'address'`. The first order 
 | `name` | Customer supplies their name. Keep the field's original meaning. |
 | `phone` | Required. The country calling code is fixed to Cambodia `+855`, displayed read-only; customers cannot select or edit it. The local number is formatted and validated as specified below. |
 | `email` | Automatically populate `<telegram_chat_id>@t.me`, for example `741120800@t.me`. Do not show this field and do not let customers edit it. |
+| `website` | On every contact creation/update, use `https://t.me/<username>` when the verified Telegram user has a username; otherwise use the entered phone as `https://t.me/+855<local digits>` without spaces or the leading local `0`. Leave empty if neither is available. |
 | `country_id` | Automatically set to Cambodia (`base.kh`). Do not show it and do not let customers set it. |
 | `state_id` | Do not show it and do not let customers set it. Copy `res.city.state_id` when present; otherwise store empty. |
 | `city` and `city_id` | Show a selectable list sourced from `res.city`. Store both the selected city name in `res.partner.city` and its ID in `res.partner.city_id`. |
@@ -49,6 +50,7 @@ The POS preset is configured with `identification = 'address'`. The first order 
 | `street` | Repurpose as optional delivery notes, for example "Do not knock" or "Leave at the door". If empty, submit `-` to satisfy the base self-order address check. |
 
 - On a subsequent visit, a verified Telegram identity must load the existing contact and its information; the customer must not need to enter it again.
+- The backend POS order form provides a "Contact customer on Telegram" URL action when the order's partner website is a valid Telegram user or phone link.
 - Allow the customer to edit their contact information. Save changes to the same `res.partner` record, never create a replacement.
 - If a customer moves to a different community, update the current community (`city`) and room (`zip`) on the existing contact. Do not add a separate history of previous community/room values to this project.
 - For a new contact, copy `state_id` from the selected `res.city` when available; otherwise store empty.

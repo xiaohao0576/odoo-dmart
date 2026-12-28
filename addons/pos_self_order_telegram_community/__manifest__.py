@@ -8,6 +8,7 @@
         "views/pos_config_views.xml",
         "views/telegram_index.xml",
         "views/reset.xml",
+        "views/pos_order_views.xml",
     ],
     "assets": {
         "pos_self_order.assets": [

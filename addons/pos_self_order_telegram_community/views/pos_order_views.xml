@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_order_form_telegram_community" model="ir.ui.view">
+        <field name="name">pos.order.form.telegram.community</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_open_telegram_customer" string="Contact customer on Telegram" type="object" icon="chat_bubble" invisible="not telegram_community_customer_url"/>
+            </header>
+        </field>
+    </record>
+</odoo>
